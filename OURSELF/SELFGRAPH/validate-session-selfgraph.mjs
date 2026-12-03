@@ -1,19 +1,13 @@
+import sessionSelfGraphSchema from "./session-selfgraph.schema.v0.1.json" with { type: "json" };
+import { validateJsonSchema } from "./json-schema-subset-validator.mjs";
+
 export function validateSessionSelfGraph(graph) {
-  const errors = [];
-  const required = [
-    "reality_id", "instance_id", "session_id", "graph_id", "graph_revision",
-    "topology_id", "topology_revision", "topology_digest", "created_at",
-    "session_status", "evidence_refs", "capability_refs", "authority_ref",
-    "admission_ref", "transition_plan", "cognition_events", "execution_receipts",
-    "observed_effect_refs", "witness_ref", "recontact_ref", "isolation"
-  ];
   if (!graph || typeof graph !== "object" || Array.isArray(graph)) {
     return { valid: false, errors: ["GRAPH_MUST_BE_OBJECT"] };
   }
-  for (const key of required) {
-    if (!(key in graph)) errors.push("MISSING_FIELD:" + key);
-  }
-  if (errors.length) return { valid: false, errors };
+  const schemaErrors = validateJsonSchema(graph, sessionSelfGraphSchema);
+  if (schemaErrors.length) return { valid: false, errors: schemaErrors };
+  const errors = [];
   if (graph.isolation.inherits_authority !== false) errors.push("AUTHORITY_INHERITANCE_FORBIDDEN");
   if (graph.isolation.inherits_execution_state !== false) errors.push("EXECUTION_STATE_INHERITANCE_FORBIDDEN");
   if (graph.isolation.topology_reference_only !== true) errors.push("TOPOLOGY_MUST_BE_REFERENCE_ONLY");

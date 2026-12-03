@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateSessionSelfGraph } from "../OURSELF/SELFGRAPH/validate-session-selfgraph.mjs";
+import { validateJsonSchema } from "../OURSELF/SELFGRAPH/json-schema-subset-validator.mjs";
 import fixture from "./fixtures/session-selfgraph-observation-only.v0.1.json" with { type: "json" };
+
+test("rejects schema keywords outside the validator's supported subset", () => {
+  const errors = validateJsonSchema("valid", { type: "string", maxLength: 10 });
+  assert.deepEqual(errors, ["SCHEMA_KEYWORD_UNSUPPORTED:$:maxLength"]);
+});
 
 test("accepts an isolated observation-only session graph", () => {
   const result = validateSessionSelfGraph(fixture);
@@ -11,13 +17,13 @@ test("accepts an isolated observation-only session graph", () => {
 test("rejects inherited authority", () => {
   const graph = structuredClone(fixture);
   graph.isolation.inherits_authority = true;
-  assert.ok(validateSessionSelfGraph(graph).errors.includes("AUTHORITY_INHERITANCE_FORBIDDEN"));
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$.isolation.inherits_authority:CONST"));
 });
 
 test("rejects inherited execution state", () => {
   const graph = structuredClone(fixture);
   graph.isolation.inherits_execution_state = true;
-  assert.ok(validateSessionSelfGraph(graph).errors.includes("EXECUTION_STATE_INHERITANCE_FORBIDDEN"));
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$.isolation.inherits_execution_state:CONST"));
 });
 
 test("rejects an executing session without authority and admission", () => {
@@ -54,6 +60,42 @@ test("cognition evidence does not confer execution authority", () => {
   assert.equal(graph.authority_ref.status, "NONE");
   assert.equal(graph.admission_ref.status, "NOT_REQUESTED");
   assert.deepEqual(validateSessionSelfGraph(graph), { valid: true, errors: [] });
+});
+
+test("rejects an unsupported session graph schema version", () => {
+  const graph = structuredClone(fixture);
+  graph.schema_version = "0.2.0";
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$.schema_version:CONST"));
+});
+
+test("rejects unknown top-level properties", () => {
+  const graph = structuredClone(fixture);
+  graph.unexpected_authority = true;
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$:UNKNOWN_PROPERTY:unexpected_authority"));
+});
+
+test("rejects malformed date-time fields", () => {
+  const graph = structuredClone(fixture);
+  graph.created_at = "yesterday";
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$.created_at:FORMAT:date-time"));
+});
+
+test("rejects impossible calendar dates", () => {
+  const graph = structuredClone(fixture);
+  graph.created_at = "2026-02-30T18:55:20Z";
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$.created_at:FORMAT:date-time"));
+});
+
+test("rejects invalid nested enum values", () => {
+  const graph = structuredClone(fixture);
+  graph.capability_refs[0].admission_status = "ADMITTED_LATER";
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$.capability_refs[0].admission_status:ENUM"));
+});
+
+test("rejects malformed nested field types", () => {
+  const graph = structuredClone(fixture);
+  graph.transition_plan = "no-transitions";
+  assert.ok(validateSessionSelfGraph(graph).errors.includes("SCHEMA:$.transition_plan:TYPE:array"));
 });
 
 test("rejects a receipt without a corresponding receipted transition", () => {
