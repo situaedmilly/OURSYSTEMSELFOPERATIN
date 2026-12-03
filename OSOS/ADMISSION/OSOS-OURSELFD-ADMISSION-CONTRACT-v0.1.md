@@ -106,7 +106,7 @@ The future service contract is:
 - `GET /v1/admission/revocation-status` — return current key, decision, and policy-version revocation state for the exact issuer/key/decision/JTI/policy tuple.
 - `GET /.well-known/osos-admission-trust-registry.json` — publish the public trust registry bytes; the independent fingerprint remains separately distributed.
 
-The revocation response schema is `revocation-status.schema.v1.json`. It MUST report `keyRevoked`, `decisionRevoked`, and `policyVersionAccepted`, plus the checked time and monotonic revocation epoch. Stale, unavailable, malformed, ambiguous, or unverifiable revocation state is not PASS.
+The revocation response schema is `revocation-status.schema.v1.json`. The query binds issuer, keyId, decisionId, jti, and the exact policyVersion. It MUST report `keyRevoked`, `decisionRevoked`, `policyVersionAccepted`, `checkedAt`, and a nonnegative monotonic `revocationEpoch`. The verifier rejects status older than 60 seconds or future-dated beyond the 30-second clock-skew ceiling. The response must be authenticated and verified by the adapter before use. Stale, unavailable, malformed, ambiguous, or unverifiable revocation state is not PASS.
 
 The service MUST retain an append-only, integrity-verifiable decision journal. Decision IDs and JTIs are unique. An idempotency key cannot be reused for a different request. The OURSELFd consumer separately performs atomic durable JTI/idempotency consumption before any dispatch; OSOS issuance records do not replace consumer replay protection.
 
