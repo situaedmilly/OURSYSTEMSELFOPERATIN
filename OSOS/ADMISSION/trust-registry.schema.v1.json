@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ourself:osos:admission-trust-registry:1",
+  "title": "OSOS OURSELFd admission trust registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "registryId", "defaultDecision", "issuers"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "registryId": { "const": "OSOS_ADMISSION_TRUST_REGISTRY" },
+    "defaultDecision": { "const": "DENY" },
+    "issuers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issuer", "keyId", "algorithm", "publicKeyPem", "enabled", "validFrom", "validUntil", "revokedAt", "allowedPrincipals", "allowedAudiences", "allowedCapabilities", "allowedOperations"],
+        "properties": {
+          "issuer": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+          "keyId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+          "algorithm": { "const": "Ed25519" },
+          "publicKeyPem": { "type": "string", "pattern": "^-----BEGIN PUBLIC KEY-----" },
+          "enabled": { "type": "boolean" },
+          "validFrom": { "type": "string", "format": "date-time" },
+          "validUntil": { "type": "string", "format": "date-time" },
+          "revokedAt": { "type": ["string", "null"], "format": "date-time" },
+          "allowedPrincipals": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" } },
+          "allowedAudiences": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" } },
+          "allowedCapabilities": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" } },
+          "allowedOperations": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" } }
+        }
+      }
+    }
+  },
+  "description": "An empty issuers array is valid default-deny state. The SHA-256 pin for these exact registry bytes must be delivered independently."
+}
