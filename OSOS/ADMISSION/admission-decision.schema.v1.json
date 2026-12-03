@@ -28,5 +28,5 @@
     "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" },
     "targetRef": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" }
   },
-  "description": "The signature covers the domain separator OURSELF-OSOS-ADMISSION-V1 followed by deterministic key-sorted canonical JSON for all properties except signature."
+  "description": "The signature covers the domain separator OURSELF-OSOS-ADMISSION-V1\\0 followed by deterministic key-sorted canonical JSON for all properties except signature."
 }
