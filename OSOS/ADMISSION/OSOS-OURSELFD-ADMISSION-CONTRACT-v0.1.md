@@ -45,6 +45,7 @@ The request is the exact v1 schema in `admission-request.schema.v1.json`. Requir
 
 - `requestId`: unique UUID for this request;
 - `clientId` and `principalId`: server-authenticated identities;
+- `runtimeId` and `hostId`: verified execution-instance and host identities, not caller-supplied labels;
 - `capabilityId` and `operationId`: exact registry identifiers;
 - `targetRef`: canonical bounded target identifier, never an arbitrary URL or filesystem path;
 - `targetDigest`: SHA-256 of the canonical complete target object, not merely its display/reference identifier;
