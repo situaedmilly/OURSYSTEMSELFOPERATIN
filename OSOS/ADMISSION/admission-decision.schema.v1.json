@@ -4,7 +4,7 @@
   "title": "OSOS signed OURSELFd admission decision v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["algorithm", "issuer", "argumentsDigest", "audience", "capabilityId", "clientId", "contextRefsDigest", "decision", "decisionId", "expiresAt", "idempotencyKey", "issuedAt", "jti", "keyId", "notBefore", "operationId", "policyVersion", "principalId", "requestId", "signature", "targetRef"],
+  "required": ["algorithm", "issuer", "argumentsDigest", "audience", "capabilityId", "clientId", "contextRefsDigest", "decision", "decisionId", "expiresAt", "idempotencyKey", "issuedAt", "jti", "keyId", "notBefore", "operationId", "policyVersion", "principalId", "requestId", "signature", "targetRef", "targetDigest"],
   "properties": {
     "algorithm": { "const": "Ed25519" },
     "issuer": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
@@ -26,7 +26,8 @@
     "principalId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
     "requestId": { "type": "string", "format": "uuid" },
     "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" },
-    "targetRef": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" }
+    "targetRef": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+    "targetDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
   },
   "description": "The signature covers the domain separator OURSELF-OSOS-ADMISSION-V1\\0 followed by deterministic key-sorted canonical JSON for all properties except signature."
 }
