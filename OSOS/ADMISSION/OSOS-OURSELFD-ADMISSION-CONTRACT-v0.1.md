@@ -47,6 +47,7 @@ The request is the exact v1 schema in `admission-request.schema.v1.json`. Requir
 - `clientId` and `principalId`: server-authenticated identities;
 - `capabilityId` and `operationId`: exact registry identifiers;
 - `targetRef`: canonical bounded target identifier, never an arbitrary URL or filesystem path;
+- `targetDigest`: SHA-256 of the canonical complete target object, not merely its display/reference identifier;
 - `argumentsDigest`: SHA-256 of canonical operation arguments;
 - `audience`: exactly `ourselfd.sel-mcp`;
 - `policyVersion`: an active OSOS policy version;
@@ -117,7 +118,7 @@ OSOS policy evaluation is deterministic and default-deny. It MUST verify:
 - exact audience;
 - exact policy version and policy digest;
 - exact capability and operation;
-- exact target reference;
+- exact target reference and complete target digest;
 - exact arguments digest and context-reference digest;
 - issuer and key validity;
 - request/decision temporal bounds;
