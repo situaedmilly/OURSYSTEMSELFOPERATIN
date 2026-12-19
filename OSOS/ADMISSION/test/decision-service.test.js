@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 import { createAdmissionDecisionService, createInMemoryDecisionJournalForTests, verifyCandidateDecision } from "../runtime/decision-service.js";
 
 const now = Date.parse("2026-12-18T22:00:00.000Z");
@@ -97,4 +100,15 @@ test("verifier rejects an expired decision", async () => {
   const { service } = make();
   const decision = await service.decide(request);
   assert.equal(verifyCandidateDecision(decision, publicKeyPem, request, now + 121_000), false);
+});
+
+
+test("request and signed decision objects conform to the checked-in schema key sets", async () => {
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  const requestSchema = JSON.parse(await readFile(resolve(root, "admission-request.schema.v1.json"), "utf8"));
+  const decisionSchema = JSON.parse(await readFile(resolve(root, "admission-decision.schema.v1.json"), "utf8"));
+  assert.deepEqual(Object.keys(request).sort(), [...requestSchema.required].sort());
+  const { service } = make();
+  const decision = await service.decide(request);
+  assert.deepEqual(Object.keys(decision).sort(), [...decisionSchema.required].sort());
 });
