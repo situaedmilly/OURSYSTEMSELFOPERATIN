@@ -1,12 +1,12 @@
 {
   "schema": "ourself.selfgraph.ecosystem-registry.v1.1",
   "registry_id": "OURSELF-SELFGRAPH-CANONICAL-001",
-  "revision": 6,
+  "revision": 7,
   "status": "CANDIDATE",
   "created_at": "2026-12-22T00:00:00.000Z",
   "canonical_graph": {
     "graph_id": "OURSELF-ECOSYSTEM-GRAPH",
-    "graph_revision": "0.2.1-candidate",
+    "graph_revision": "0.2.2-candidate",
     "graph_schema_ref": "OURSELF/SELFGRAPH/REGISTRY/ecosystem-registry.schema.v1.json",
     "session_schema_ref": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
     "authority_status": "PROPOSED_NOT_RATIFIED"
@@ -149,8 +149,8 @@
       "source": {
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-distribution.git",
-        "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
-        "commit": "99a4900659221d6794e8e217bb4c2613e4e66972"
+        "revision_ref": "founder/odg001-source-manifest-v0.2",
+        "commit": "e699d77e7651bca4acd134ea95004f77ba49e557"
       },
       "artifact": "reconciliation/DATASELF-HASH-RECONTACT-2026-12-22.md",
       "source_state": "PRESENT",
@@ -185,10 +185,10 @@
       "source": {
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-distribution.git",
-        "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
-        "commit": "99a4900659221d6794e8e217bb4c2613e4e66972"
+        "revision_ref": "founder/odg001-source-manifest-v0.2",
+        "commit": "e699d77e7651bca4acd134ea95004f77ba49e557"
       },
-      "artifact": "reconciliation/SELFGRAPH-SOURCE-MATRIX.md",
+      "artifact": "reconciliation/SELFGRAPH-SOURCE-MATRIX.md; reconciliation/component-ownership.yaml; reconciliation/DATASELF-HASH-RECONTACT-2026-12-22.md; reconciliation/ODG-001-CLI-LOCAL-RECHECK-2026-12-22.md",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_ADMITTED",
       "dependencies": [],
@@ -203,7 +203,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/OURSYSTEMSELFOPERATIN.git",
         "revision_ref": "main",
-        "commit": "704aa9cc36b2f991cabf846f1d4c6ec17e42e3f8"
+        "commit": "ec6e6f5fb6fa5b9572b1a34e49891671ac4024d8"
       },
       "artifact": "OSOS/ADMISSION/LIFECYCLE/lifecycle-stage-event.schema.v1.json",
       "source_state": "CANDIDATE",
@@ -223,7 +223,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/OURSYSTEMSELFOPERATIN.git",
         "revision_ref": "main",
-        "commit": "704aa9cc36b2f991cabf846f1d4c6ec17e42e3f8"
+        "commit": "ec6e6f5fb6fa5b9572b1a34e49891671ac4024d8"
       },
       "artifact": "CONSTITUTION/OSOS-OURSELF-FOUNDATIONAL-RELATIONSHIP-v0.1.md",
       "source_state": "CANDIDATE",
@@ -272,14 +272,14 @@
     {
       "node_id": "OURSELF-DISTRIBUTION",
       "domain": "Reproducible installation and bootstrap",
-      "role": "Distribution source repository; local clone and clean-host recovery not yet verified",
+      "role": "Source-only distribution CLI candidate pins nine repositories and 33 Git-blob artifacts; plan returns 11 blockers; not booted on a clean host, no Homebrew formula or published npm release.",
       "source": {
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-distribution.git",
-        "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
-        "commit": "99a4900659221d6794e8e217bb4c2613e4e66972"
+        "revision_ref": "founder/odg001-source-manifest-v0.2",
+        "commit": "e699d77e7651bca4acd134ea95004f77ba49e557"
       },
-      "artifact": "reconciliation/component-ownership.yaml",
+      "artifact": "distribution/sources.v1.json; bin/ourself.mjs; reconciliation/component-ownership.yaml; reconciliation/ODG-001-CLI-LOCAL-RECHECK-2026-12-22.md",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_ADMITTED",
       "dependencies": [
@@ -307,8 +307,8 @@
         "OSOS-ADMISSION-LIFECYCLE",
         "DATASELF-GOVERNANCE"
       ],
-      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
-      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
+      "source_custody_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "ownership_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED"
     },
     {
       "node_id": "OURSELF-LIVE-DAILY-PLUGIN",
@@ -376,7 +376,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-ecosystem-cloud.git",
         "revision_ref": "founder/selfgraph-canonical-v1",
-        "commit": "7d1c0bcc0b192ccfd8c7e8bad08eda306719a07f"
+        "commit": "3f0c2303b3c2d7bab765f0d06c919aa67f4ddd2b"
       },
       "artifact": "services/social-core/pointerself.mjs",
       "source_state": "CANDIDATE",
@@ -429,7 +429,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/OURSYSTEMSELFOPERATIN.git",
         "revision_ref": "main",
-        "commit": "704aa9cc36b2f991cabf846f1d4c6ec17e42e3f8"
+        "commit": "ec6e6f5fb6fa5b9572b1a34e49891671ac4024d8"
       },
       "artifact": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
       "source_state": "PRESENT",
@@ -463,8 +463,8 @@
       "source": {
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/Cognitive-Transmutation-Core.git",
-        "revision_ref": "main",
-        "commit": "7c7dcd81a9d6890b0cb6feab2b6ed759fcdcd09f"
+        "revision_ref": "alchemy/realself-runtime-v0.1",
+        "commit": "93e47617029d23cf95c2776559026f9a29c9bac6"
       },
       "artifact": "src/selfthought.mjs",
       "source_state": "PRESENT",
@@ -483,7 +483,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-ecosystem-cloud.git",
         "revision_ref": "founder/selfgraph-canonical-v1",
-        "commit": "7d1c0bcc0b192ccfd8c7e8bad08eda306719a07f"
+        "commit": "3f0c2303b3c2d7bab765f0d06c919aa67f4ddd2b"
       },
       "artifact": "services/social-core/selfgraph-postgres.mjs",
       "source_state": "CANDIDATE",
@@ -503,7 +503,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-ecosystem-cloud.git",
         "revision_ref": "founder/selfgraph-canonical-v1",
-        "commit": "7d1c0bcc0b192ccfd8c7e8bad08eda306719a07f"
+        "commit": "3f0c2303b3c2d7bab765f0d06c919aa67f4ddd2b"
       },
       "artifact": "services/social-core/selfgraph.mjs",
       "source_state": "CANDIDATE",
@@ -610,6 +610,8 @@
     "ODG-001 source reconciliation reports SELFGRAPH, OURSELFD, SELFTELLIGENCE and BOOTWITNESS subsystem ownership unresolved; related artifacts do not establish one integrated owner.",
     "DATASELF, OSOS, OURPROCESSORSELF and CLOUD-001 retain existing repository source ownership as declared in ODG-001; this does not establish production authority or whole-subsystem legal ownership.",
     "DATASELF SHA-256 recontact passed for all 10 manifest-listed files; this establishes listed-file integrity only, not native replication, independent custody, production admission, or recovery from loss of OURSELFMAC.",
-    "The DATASELF root contains zero content-addressed object files and zero append-only journal records; the independent custodian, independent key custodian and native replica remain unassigned."
+    "The DATASELF root contains zero content-addressed object files and zero append-only journal records; the independent custodian, independent key custodian and native replica remain unassigned.",
+    "Current pinned source heads reconciled: OSOS main ec6e6f5, social-core 3f0c230, OURSELFD/BOOTWITNESS f3f8c90, and ALCHEMYGENESIS/SELFTHOUGHT 93e4761.",
+    "ODG-001 candidate source manifest revision 0.2.0 pins nine repositories and 33 exact Git blob IDs; plan validates and remains BLOCKED with 11 explicit gates. The nine-source boot has not been executed on a clean host."
   ]
 }
