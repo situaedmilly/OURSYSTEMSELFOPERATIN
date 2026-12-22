@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ourself:osos:admission-revocation-status:1",
+  "title": "OSOS OURSELFd admission revocation status v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issuer", "keyId", "decisionId", "jti", "policyVersion", "keyRevoked", "decisionRevoked", "policyVersionAccepted", "checkedAt", "revocationEpoch"],
+  "properties": {
+    "issuer": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+    "keyId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+    "decisionId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+    "jti": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+    "policyVersion": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$" },
+    "keyRevoked": { "type": "boolean" },
+    "decisionRevoked": { "type": "boolean" },
+    "policyVersionAccepted": { "type": "boolean" },
+    "checkedAt": { "type": "string", "format": "date-time" },
+    "revocationEpoch": { "type": "integer", "minimum": 0 }
+  }
+}

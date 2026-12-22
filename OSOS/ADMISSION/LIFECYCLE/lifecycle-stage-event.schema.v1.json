@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ourself:osos:lifecycle-stage-event:1",
+  "title": "OURSELF authority-to-witness lifecycle stage event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "requestId",
+    "scopeDigest",
+    "stage",
+    "result",
+    "issuer",
+    "controlDomain",
+    "recordedAt",
+    "evidenceRef",
+    "evidenceDigest"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$"
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$"
+    },
+    "scopeDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stage": {
+      "enum": [
+        "AUTHORITY",
+        "AUTHORIZATION",
+        "ADMISSION",
+        "ACTUATION",
+        "EFFECT",
+        "WITNESS"
+      ]
+    },
+    "result": {
+      "enum": [
+        "VERIFIED",
+        "DENIED",
+        "REVOKED",
+        "EXPIRED",
+        "AUTHORIZED",
+        "ADMITTED",
+        "REJECTED",
+        "EXECUTED",
+        "FAILED",
+        "NOT_EXECUTED",
+        "CONFIRMED",
+        "NOT_CONFIRMED",
+        "UNKNOWN",
+        "ATTESTED"
+      ]
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "controlDomain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "parentEventId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,127}$"
+    },
+    "evidenceRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "evidenceDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "authorityRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "trustRegistryDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "issuerKeyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "audience": {
+      "const": "ourselfd.sel-mcp"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "clientId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "policyVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "policyDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "targetRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "targetDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "argumentsDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decisionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "decisionDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "jti": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "consumerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "replayCheck": {
+      "enum": [
+        "CONSUMED",
+        "REJECTED"
+      ]
+    },
+    "executorId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "executionStatus": {
+      "enum": [
+        "EXECUTED",
+        "FAILED",
+        "NOT_EXECUTED"
+      ]
+    },
+    "actuationReceiptDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "preimageDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "postimageDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "readbackDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "effectStatus": {
+      "enum": [
+        "CONFIRMED",
+        "NOT_CONFIRMED",
+        "UNKNOWN"
+      ]
+    },
+    "witnessId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "witnessKeyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "witnessCustodyEvidenceRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "witnessIndependenceEvidenceDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "independenceStatus": {
+      "enum": [
+        "VERIFIED",
+        "UNVERIFIED",
+        "REJECTED"
+      ]
+    },
+    "attestationDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decisionIssuerKeyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "admissionDecisionDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "effectReadbackDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "AUTHORITY"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "authorityRef",
+          "trustRegistryDigest",
+          "issuerKeyId",
+          "audience"
+        ],
+        "properties": {
+          "result": {
+            "enum": [
+              "VERIFIED",
+              "DENIED",
+              "REVOKED",
+              "EXPIRED"
+            ]
+          }
+        },
+        "not": {
+          "required": [
+            "parentEventId"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "AUTHORIZATION"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "parentEventId",
+          "principalId",
+          "clientId",
+          "policyVersion",
+          "policyDigest",
+          "capabilityId",
+          "operationId",
+          "targetRef",
+          "targetDigest",
+          "argumentsDigest"
+        ],
+        "properties": {
+          "result": {
+            "enum": [
+              "AUTHORIZED",
+              "DENIED"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "ADMISSION"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "parentEventId",
+          "decisionId",
+          "decisionDigest",
+          "jti",
+          "consumerId",
+          "replayCheck",
+          "capabilityId",
+          "operationId",
+          "targetDigest",
+          "argumentsDigest",
+          "principalId",
+          "clientId",
+          "decisionIssuerKeyId"
+        ],
+        "properties": {
+          "result": {
+            "enum": [
+              "ADMITTED",
+              "DENIED",
+              "REJECTED"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "ACTUATION"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "parentEventId",
+          "executorId",
+          "operationId",
+          "executionStatus",
+          "actuationReceiptDigest",
+          "admissionDecisionDigest"
+        ],
+        "properties": {
+          "result": {
+            "enum": [
+              "EXECUTED",
+              "FAILED",
+              "NOT_EXECUTED"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "EFFECT"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "parentEventId",
+          "targetRef",
+          "targetDigest",
+          "preimageDigest",
+          "postimageDigest",
+          "readbackDigest",
+          "effectStatus",
+          "actuationReceiptDigest"
+        ],
+        "properties": {
+          "result": {
+            "enum": [
+              "CONFIRMED",
+              "NOT_CONFIRMED",
+              "UNKNOWN"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "WITNESS"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "parentEventId",
+          "witnessId",
+          "witnessKeyId",
+          "witnessCustodyEvidenceRef",
+          "witnessIndependenceEvidenceDigest",
+          "independenceStatus",
+          "attestationDigest",
+          "effectReadbackDigest"
+        ],
+        "properties": {
+          "result": {
+            "const": "ATTESTED"
+          }
+        }
+      }
+    }
+  ]
+}
