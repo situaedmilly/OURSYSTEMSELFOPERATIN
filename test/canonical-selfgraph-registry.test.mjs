@@ -97,7 +97,7 @@ test("live-session candidate keeps provider observation separate from OSOS admis
   const media = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-DAILY-PLUGIN");
   assert.equal(live.runtime_state, "TEST_ONLY");
   assert.equal(media.runtime_state, "NOT_PROVISIONED");
-  assert.match(live.role, /provider HOST_JOINED evidence.*separately admitted LIVE/);
+  assert.match(live.role, /provider event never sets LIVE/);
   assert.match(live.role, /provider execution actions disabled/);
 });
 
