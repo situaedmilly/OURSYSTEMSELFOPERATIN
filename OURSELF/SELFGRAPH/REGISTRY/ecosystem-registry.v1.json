@@ -331,7 +331,7 @@
     {
       "node_id": "OURSELF-LIVE-SESSION-LIFECYCLE",
       "domain": "Authenticated customer-facing live-session lifecycle",
-      "role": "Test-only live-session state machine: SCHEDULED \u2192 STARTING/private \u2192 provider HOST_JOINED observation; provider event never sets LIVE. LIVE remains unreachable until OSOS production admission, independent effect readback and independent witness are connected.",
+      "role": "Test-only live-session state machine: SCHEDULED \u2192 STARTING/private \u2192 provider HOST_JOINED observation; provider event never sets LIVE; provider execution actions remain disabled. LIVE remains unreachable until OSOS production admission, independent effect readback and independent witness are connected.",
       "source": {
         "kind": "BUBBLE",
         "repository": "ourself-live",
