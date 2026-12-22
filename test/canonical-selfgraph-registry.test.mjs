@@ -97,3 +97,12 @@ test("live-session candidate keeps provider observation separate from OSOS admis
   assert.match(live.role, /provider HOST_JOINED evidence.*separately admitted LIVE/);
   assert.match(live.role, /provider execution actions disabled/);
 });
+
+test("OSOS lifecycle contract resolves to the integrated mainline source revision", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  for (const id of ["OSOS-ROOT", "SELFGRAPH-SESSION-CONTRACT", "OSOS-ADMISSION-LIFECYCLE"]) {
+    const node = registry.nodes.find((item) => item.node_id === id);
+    assert.equal(node.source.revision_ref, "main");
+    assert.equal(node.source.commit, "704aa9cc36b2f991cabf846f1d4c6ec17e42e3f8");
+  }
+});
