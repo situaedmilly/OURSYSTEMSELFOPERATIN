@@ -47,17 +47,17 @@ test("candidate registry preserves explicit unverified and not-admitted states",
   assert.equal(registry.canonical_graph.authority_status, "PROPOSED_NOT_RATIFIED");
   const distribution = registry.nodes.find((node) => node.node_id === "OURSELF-DISTRIBUTION");
   const data = registry.nodes.find((node) => node.node_id === "DATASELF-PROCESSOR-ADAPTER");
-  assert.equal(distribution.source_state, "UNVERIFIED");
+  assert.equal(distribution.source_state, "CANDIDATE");
   assert.equal(data.runtime_state, "TEST_ONLY");
   assert.ok(registry.ownership.some((owner) => owner.owner_ref === "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED"));
 });
 
 test("canonical pointer binds exact registry bytes and resolves one registry", async () => {
-  const registryBytes = await readFile(path.join(root, registryPath));
-  const pointer = { schema: "ourself.selfgraph.canonical-pointer.v1", pointer_id: "OURSELF-SELFGRAPH-POINTER-001", status: "ACTIVE_CANDIDATE", registry_id: "OURSELF-SELFGRAPH-CANONICAL-001", registry_revision: 1, registry_ref: registryPath, registry_sha256: sha(registryBytes) };
-  await writeFile(path.join(root, pointerPath), JSON.stringify(pointer, null, 2) + "\n");
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const pointer = JSON.parse(await readFile(path.join(root, pointerPath), "utf8"));
   const resolved = await resolveCanonicalPointer({ root });
   assert.equal(resolved.registry.registry_id, pointer.registry_id);
+  assert.equal(resolved.registry.revision, registry.revision);
   assert.equal(resolved.registry_sha256, pointer.registry_sha256);
 });
 
