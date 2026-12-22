@@ -155,3 +155,15 @@ test("canonical registry follows the current pinned OSOS, social-core, OURSELFD 
     assert.equal(node.source.commit, commit, `stale source pin for ${id}`);
   }
 });
+
+test("streaming product remains test-only and provider join cannot promote LIVE", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const app = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-APP");
+  const media = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-DAILY-PLUGIN");
+  const lifecycle = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-SESSION-LIFECYCLE");
+  assert.equal(app.runtime_state, "NOT_DEPLOYED");
+  assert.equal(media.runtime_state, "NOT_PROVISIONED");
+  assert.equal(lifecycle.runtime_state, "TEST_ONLY");
+  assert.match(lifecycle.role, /provider event never sets LIVE/);
+  assert.match(lifecycle.artifact, /bTGNT.*bTGUd999/);
+});
