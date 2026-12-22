@@ -33,7 +33,10 @@ test("canonical ecosystem registry has unique nodes and exactly one owner refere
   const ids = registry.nodes.map((node) => node.node_id);
   assert.equal(new Set(ids).size, ids.length);
   const owners = new Set(registry.ownership.map((owner) => owner.owner_ref));
-  for (const node of registry.nodes) assert.ok(owners.has(node.owner_ref), `missing owner ${node.owner_ref}`);
+  for (const node of registry.nodes) {
+    assert.ok(owners.has(node.source_custody_ref), `missing source custodian ${node.source_custody_ref}`);
+    assert.ok(owners.has(node.ownership_ref), `missing subsystem owner ${node.ownership_ref}`);
+  }
 });
 
 test("canonical ecosystem graph dependencies resolve and are acyclic", async () => {
@@ -105,4 +108,24 @@ test("OSOS lifecycle contract resolves to the integrated mainline source revisio
     assert.equal(node.source.revision_ref, "main");
     assert.equal(node.source.commit, "704aa9cc36b2f991cabf846f1d4c6ec17e42e3f8");
   }
+});
+
+test("source custody and subsystem ownership remain separate", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const social = registry.nodes.find((node) => node.node_id === "SOCIAL-CORE-SELFGRAPH");
+  const dataRoot = registry.nodes.find((node) => node.node_id === "DATASELF-ROOT-CUSTODY-RECONCILIATION");
+  assert.equal(social.source_custody_ref, "REPOSITORY-CUSTODY-UNVERIFIED");
+  assert.equal(social.ownership_ref, "SUBSYSTEM-OWNERSHIP-UNRESOLVED");
+  assert.equal(dataRoot.source_custody_ref, "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED");
+  assert.equal(dataRoot.ownership_ref, "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP");
+});
+
+test("GENESIS and SELFPI remain explicit unverified realities", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const genesis = registry.nodes.find((node) => node.node_id === "GENESIS-REALITY-UNESTABLISHED");
+  const selfpi = registry.nodes.find((node) => node.node_id === "SELFPI-DEVICE-REALITY-UNVERIFIED");
+  assert.equal(genesis.source_state, "UNVERIFIED");
+  assert.equal(genesis.ownership_ref, "GENESIS-OWNERSHIP-UNESTABLISHED");
+  assert.equal(selfpi.source_state, "UNVERIFIED");
+  assert.equal(selfpi.ownership_ref, "SELFPI-IDENTITY-OWNERSHIP-UNVERIFIED");
 });
