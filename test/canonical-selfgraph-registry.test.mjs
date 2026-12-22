@@ -106,7 +106,7 @@ test("OSOS lifecycle contract resolves to the integrated mainline source revisio
   for (const id of ["OSOS-ROOT", "SELFGRAPH-SESSION-CONTRACT", "OSOS-ADMISSION-LIFECYCLE"]) {
     const node = registry.nodes.find((item) => item.node_id === id);
     assert.equal(node.source.revision_ref, "main");
-    assert.equal(node.source.commit, "704aa9cc36b2f991cabf846f1d4c6ec17e42e3f8");
+    assert.equal(node.source.commit, "ec6e6f5fb6fa5b9572b1a34e49891671ac4024d8");
   }
 });
 
@@ -136,4 +136,22 @@ test("DATASELF root node binds the exact 10-of-10 hash recontact without promoti
   assert.match(node.artifact, /DATASELF-HASH-RECONTACT-2026-12-22/);
   assert.equal(node.source_custody_ref, "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED");
   assert.equal(node.runtime_state, "NOT_ADMITTED");
+});
+
+test("canonical registry follows the current pinned OSOS, social-core, OURSELFD and ODG candidate heads", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const expected = {
+    "OSOS-ROOT": "ec6e6f5fb6fa5b9572b1a34e49891671ac4024d8",
+    "OSOS-ADMISSION-LIFECYCLE": "ec6e6f5fb6fa5b9572b1a34e49891671ac4024d8",
+    "SOCIAL-CORE-SELFGRAPH": "3f0c2303b3c2d7bab765f0d06c919aa67f4ddd2b",
+    "POINTERSELF-RESOLVER": "3f0c2303b3c2d7bab765f0d06c919aa67f4ddd2b",
+    "OURSELFD-DAEMON": "f3f8c9024f623a3fd464fc60c0c910841c8382e6",
+    "BOOTWITNESS-OBSERVER": "f3f8c9024f623a3fd464fc60c0c910841c8382e6",
+    "ALCHEMYGENESIS-GRAPH": "93e47617029d23cf95c2776559026f9a29c9bac6",
+    "OURSELF-DISTRIBUTION": "e699d77e7651bca4acd134ea95004f77ba49e557"
+  };
+  for (const [id, commit] of Object.entries(expected)) {
+    const node = registry.nodes.find((item) => item.node_id === id);
+    assert.equal(node.source.commit, commit, `stale source pin for ${id}`);
+  }
 });

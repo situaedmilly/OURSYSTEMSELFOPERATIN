@@ -3,7 +3,7 @@
   "pointer_id": "OURSELF-SELFGRAPH-POINTER-001",
   "status": "ACTIVE_CANDIDATE",
   "registry_id": "OURSELF-SELFGRAPH-CANONICAL-001",
-  "registry_revision": 6,
+  "registry_revision": 7,
   "registry_ref": "OURSELF/SELFGRAPH/REGISTRY/ecosystem-registry.v1.json",
-  "registry_sha256": "30740033b40f918ff002848339e6761f53485af9a938a76e2349849517575a68"
+  "registry_sha256": "ab9c0aa030acc07c3fd742c605eaa0daaca69bca098253d6ce7c6c254c0295c7"
 }
