@@ -98,7 +98,7 @@ test("live-session candidate keeps provider observation separate from OSOS admis
   assert.equal(live.runtime_state, "TEST_ONLY");
   assert.equal(media.runtime_state, "NOT_PROVISIONED");
   assert.match(live.role, /provider event never sets LIVE/);
-  assert.match(live.role, /provider execution actions disabled/);
+  assert.match(live.role, /provider execution actions remain disabled/);
 });
 
 test("OSOS lifecycle contract resolves to the integrated mainline source revision", async () => {
