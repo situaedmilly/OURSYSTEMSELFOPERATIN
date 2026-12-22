@@ -1,0 +1,11 @@
+{
+  "name": "ourself-osos-admission-candidate",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test OSOS/ADMISSION/test/*.test.js OSOS/ADMISSION/test/*.test.mjs OSOS/ADMISSION/LIFECYCLE/test/*.test.mjs"
+  }
+}

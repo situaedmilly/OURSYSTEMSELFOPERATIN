@@ -112,6 +112,8 @@ The revocation response schema is `revocation-status.schema.v1.json`. The query 
 
 The service MUST retain an append-only, integrity-verifiable decision journal. Decision IDs and JTIs are unique. An idempotency key cannot be reused for a different request. The OURSELFd consumer separately performs atomic durable JTI/idempotency consumption before any dispatch; OSOS issuance records do not replace consumer replay protection.
 
+A local file-backed journal candidate is implemented under `OSOS/ADMISSION/test-support/`. It uses append-only JSONL records, a SHA-256 hash chain, file and directory fsync, restrictive file mode, exact recontact, duplicate-JTI/idempotency rejection, tamper detection, and a child-process SIGKILL-after-fsync test. This candidate is plaintext, single-process and same-host. It is not production custody, does not provide multi-process atomicity, independent replication, independent key custody, or power-loss proof, and is not connected to a production consumer.
+
 ## 9. Policy evaluation
 
 OSOS policy evaluation is deterministic and default-deny. It MUST verify:

@@ -1,10 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { createAdmissionDecisionService, createInMemoryDecisionJournalForTests, verifyCandidateDecision } from "../runtime/decision-service.js";
+import { createFileDecisionJournalForTests } from "../test-support/file-decision-journal.mjs";
 
 const now = Date.parse("2026-12-18T22:00:00.000Z");
 const { privateKey, publicKey } = crypto.generateKeyPairSync("ed25519");
@@ -111,4 +115,23 @@ test("request and signed decision objects conform to the checked-in schema key s
   const { service } = make();
   const decision = await service.decide(request);
   assert.deepEqual(Object.keys(decision).sort(), [...decisionSchema.required].sort());
+});
+
+test("admission service recontacts the same signed decision from the fsync file journal after reopen", async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "osos-service-journal-"));
+  const filePath = path.join(directory, "decisions.jsonl");
+  try {
+    const journal = createFileDecisionJournalForTests({ filePath });
+    const { service } = make({ journal });
+    const first = await service.decide(request);
+    assert.equal(first.decision, "ADMIT");
+    const reopened = createFileDecisionJournalForTests({ filePath });
+    assert.deepEqual(await reopened.get(first.decisionId), first);
+    const retry = await make({ journal: reopened }).service.decide(request);
+    assert.equal(retry.decisionId, first.decisionId);
+    assert.equal((await reopened.list()).length, 1);
+    assert.equal(reopened.verify().valid, true);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
 });
