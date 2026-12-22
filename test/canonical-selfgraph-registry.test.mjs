@@ -129,3 +129,11 @@ test("GENESIS and SELFPI remain explicit unverified realities", async () => {
   assert.equal(selfpi.source_state, "UNVERIFIED");
   assert.equal(selfpi.ownership_ref, "SELFPI-IDENTITY-OWNERSHIP-UNVERIFIED");
 });
+
+test("DATASELF root node binds the exact 10-of-10 hash recontact without promoting custody", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const node = registry.nodes.find((item) => item.node_id === "DATASELF-ROOT-CUSTODY-RECONCILIATION");
+  assert.match(node.artifact, /DATASELF-HASH-RECONTACT-2026-12-22/);
+  assert.equal(node.source_custody_ref, "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED");
+  assert.equal(node.runtime_state, "NOT_ADMITTED");
+});
