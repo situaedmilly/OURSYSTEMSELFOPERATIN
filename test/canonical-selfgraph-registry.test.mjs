@@ -1,0 +1,89 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, writeFile, mkdtemp, rm, cp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { resolveCanonicalPointer } from "../OURSELF/SELFGRAPH/REGISTRY/resolve-canonical-pointer.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const registryPath = "OURSELF/SELFGRAPH/REGISTRY/ecosystem-registry.v1.json";
+const pointerPath = "OURSELF/SELFGRAPH/REGISTRY/ecosystem-pointer.v1.json";
+const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+function acyclic(nodes) {
+  const byId = new Map(nodes.map((node) => [node.node_id, node]));
+  const visiting = new Set();
+  const visited = new Set();
+  function visit(id) {
+    if (visiting.has(id)) return false;
+    if (visited.has(id)) return true;
+    const node = byId.get(id);
+    if (!node) return false;
+    visiting.add(id);
+    for (const dep of node.dependencies) if (!visit(dep)) return false;
+    visiting.delete(id); visited.add(id); return true;
+  }
+  return nodes.every((node) => visit(node.node_id));
+}
+
+test("canonical ecosystem registry has unique nodes and exactly one owner reference per node", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const ids = registry.nodes.map((node) => node.node_id);
+  assert.equal(new Set(ids).size, ids.length);
+  const owners = new Set(registry.ownership.map((owner) => owner.owner_ref));
+  for (const node of registry.nodes) assert.ok(owners.has(node.owner_ref), `missing owner ${node.owner_ref}`);
+});
+
+test("canonical ecosystem graph dependencies resolve and are acyclic", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  assert.ok(acyclic(registry.nodes));
+});
+
+test("candidate registry preserves explicit unverified and not-admitted states", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  assert.equal(registry.status, "CANDIDATE");
+  assert.equal(registry.canonical_graph.authority_status, "PROPOSED_NOT_RATIFIED");
+  const distribution = registry.nodes.find((node) => node.node_id === "OURSELF-DISTRIBUTION");
+  const data = registry.nodes.find((node) => node.node_id === "DATASELF-PROCESSOR-ADAPTER");
+  assert.equal(distribution.source_state, "UNVERIFIED");
+  assert.equal(data.runtime_state, "TEST_ONLY");
+  assert.ok(registry.ownership.some((owner) => owner.owner_ref === "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED"));
+});
+
+test("canonical pointer binds exact registry bytes and resolves one registry", async () => {
+  const registryBytes = await readFile(path.join(root, registryPath));
+  const pointer = { schema: "ourself.selfgraph.canonical-pointer.v1", pointer_id: "OURSELF-SELFGRAPH-POINTER-001", status: "ACTIVE_CANDIDATE", registry_id: "OURSELF-SELFGRAPH-CANONICAL-001", registry_revision: 1, registry_ref: registryPath, registry_sha256: sha(registryBytes) };
+  await writeFile(path.join(root, pointerPath), JSON.stringify(pointer, null, 2) + "\n");
+  const resolved = await resolveCanonicalPointer({ root });
+  assert.equal(resolved.registry.registry_id, pointer.registry_id);
+  assert.equal(resolved.registry_sha256, pointer.registry_sha256);
+});
+
+test("canonical pointer fails closed after registry bytes change", async () => {
+  const temp = await mkdtemp(path.join(tmpdir(), "selfgraph-registry-"));
+  try {
+    await cp(path.join(root, "OURSELF"), path.join(temp, "OURSELF"), { recursive: true });
+    const registryFile = path.join(temp, registryPath);
+    const pointerFile = path.join(temp, pointerPath);
+    const bytes = await readFile(registryFile);
+    const pointer = { schema: "ourself.selfgraph.canonical-pointer.v1", pointer_id: "OURSELF-SELFGRAPH-POINTER-001", status: "ACTIVE_CANDIDATE", registry_id: "OURSELF-SELFGRAPH-CANONICAL-001", registry_revision: 1, registry_ref: registryPath, registry_sha256: sha(bytes) };
+    await writeFile(pointerFile, JSON.stringify(pointer));
+    await writeFile(registryFile, Buffer.concat([bytes, Buffer.from(" ")]));
+    await assert.rejects(resolveCanonicalPointer({ root: temp }), /CANONICAL_REGISTRY_DIGEST_MISMATCH/);
+  } finally { await rm(temp, { recursive: true, force: true }); }
+});
+
+test("canonical pointer rejects traversal and an authority-promoted pointer", async () => {
+  const temp = await mkdtemp(path.join(tmpdir(), "selfgraph-pointer-"));
+  try {
+    await cp(path.join(root, "OURSELF"), path.join(temp, "OURSELF"), { recursive: true });
+    const pointerFile = path.join(temp, pointerPath);
+    await writeFile(pointerFile, JSON.stringify({ schema: "ourself.selfgraph.canonical-pointer.v1", status: "RATIFIED", registry_id: "x", registry_revision: 1, registry_ref: "../outside", registry_sha256: "a".repeat(64) }));
+    await assert.rejects(resolveCanonicalPointer({ root: temp }), /CANONICAL_POINTER_NOT_ACTIVE/);
+    const pointer = { schema: "ourself.selfgraph.canonical-pointer.v1", status: "ACTIVE_CANDIDATE", registry_id: "x", registry_revision: 1, registry_ref: "../outside", registry_sha256: "a".repeat(64) };
+    await writeFile(pointerFile, JSON.stringify(pointer));
+    await assert.rejects(resolveCanonicalPointer({ root: temp }), /CANONICAL_POINTER_PATH_INVALID/);
+  } finally { await rm(temp, { recursive: true, force: true }); }
+});
