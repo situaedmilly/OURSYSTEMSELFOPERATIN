@@ -26,7 +26,7 @@ A fresh CHAMBOXREALITY may boot in observation-only mode. Execution remains disa
 - OURSELF/CHAMBOXREALITY/BOOT/ — reality identity and boot lifecycle.
 - OURSELF/THIRDEYE/ — SELFTELLIGENCE discovery and cognition boundaries.
 - OURSELF/SELFGRAPH/ — session graph schema and ACTIMANIRUN interface.
-- OURSELF/SELFGRAPH/REGISTRY/ — candidate canonical ecosystem registry, SHA-256-bound pointer, owner/scope register, dependency graph, and fail-closed pointer resolver. The registry is explicitly not ratified and does not elevate any runtime.
+- OURSELF/SELFGRAPH/REGISTRY/ — candidate canonical ecosystem registry, SHA-256-bound pointer, separate source-custody and subsystem-ownership registers, dependency graph, and fail-closed pointer resolver. The registry is explicitly not ratified and does not elevate any runtime.
 - OURSELF/SELFMOATS/ — cross-reality crossing controls.
 - CONFORMANCE/ — executable invariants and launch gates.
 

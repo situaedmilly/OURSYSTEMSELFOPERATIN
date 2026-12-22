@@ -1,12 +1,12 @@
 {
-  "schema": "ourself.selfgraph.ecosystem-registry.v1",
+  "schema": "ourself.selfgraph.ecosystem-registry.v1.1",
   "registry_id": "OURSELF-SELFGRAPH-CANONICAL-001",
-  "revision": 4,
+  "revision": 5,
   "status": "CANDIDATE",
   "created_at": "2026-12-22T00:00:00.000Z",
   "canonical_graph": {
     "graph_id": "OURSELF-ECOSYSTEM-GRAPH",
-    "graph_revision": "0.1.3-candidate",
+    "graph_revision": "0.2.0-candidate",
     "graph_schema_ref": "OURSELF/SELFGRAPH/REGISTRY/ecosystem-registry.schema.v1.json",
     "session_schema_ref": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
     "authority_status": "PROPOSED_NOT_RATIFIED"
@@ -25,10 +25,11 @@
       "artifact": "selfgraph/alchemygenesis/CUSTODY-DECISION-20261007.json",
       "source_state": "PRESENT",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "ALCHEMYGENESIS-GRAPH"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "ALCHEMYGENESIS-GRAPH",
@@ -43,8 +44,9 @@
       "artifact": "selfgraph/alchemygenesis/SELFGRAPH-ALCHEMYGENESIS-LAUNCH-001.canonical.json",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
-      "dependencies": []
+      "dependencies": [],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "ALCHEMYGENESIS-RECONTACT",
@@ -59,10 +61,11 @@
       "artifact": "selfgraph/alchemygenesis/CUSTODY-DECISION-20261007.json",
       "source_state": "PRESENT",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "ALCHEMYGENESIS-GRAPH"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "BOOTWITNESS-OBSERVER",
@@ -77,10 +80,28 @@
       "artifact": "persistence/execution-witness.js",
       "source_state": "PRESENT",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "INDEPENDENT-WITNESS-NOT-ASSIGNED",
       "dependencies": [
         "OURSELFD-DAEMON"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
+    },
+    {
+      "node_id": "CLOUD-001-AUTHORITY-CONTRACT",
+      "domain": "Draft authority-decision and authenticated subsystem adapter contracts",
+      "role": "Source-verified draft schema and adapter contract; not an OSOS issuer and not deployed",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-ecosystem-cloud.git",
+        "revision_ref": "architecture/platform-constitution-v0.1",
+        "commit": "daaf04845ef2649b41b95e1cb4faefb50ac39c1f"
+      },
+      "artifact": "contracts/v1.0.0/AUTHORITY-DECISION.schema.json; contracts/v1.0.0/AUTHENTICATED-SUBSYSTEM-ADAPTER.contract.md",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_DEPLOYED",
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP",
+      "dependencies": []
     },
     {
       "node_id": "DATASELF-GOVERNANCE",
@@ -95,10 +116,11 @@
       "artifact": "SCHEMAS/ourdata-envelope.v1.schema.json",
       "source_state": "PRESENT",
       "runtime_state": "NOT_PROVISIONED",
-      "owner_ref": "FOUNDER-DECLARATION-ONLY",
       "dependencies": [
         "OSOS-ROOT"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP"
     },
     {
       "node_id": "DATASELF-PROCESSOR-ADAPTER",
@@ -113,11 +135,12 @@
       "artifact": "src/storage/posix-filesystem-cas.mjs",
       "source_state": "PRESENT",
       "runtime_state": "TEST_ONLY",
-      "owner_ref": "FOUNDER-DECLARATION-ONLY",
       "dependencies": [
         "DATASELF-GOVERNANCE",
         "OSOS-ADMISSION-LIFECYCLE"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP"
     },
     {
       "node_id": "DATASELF-ROOT-CUSTODY-RECONCILIATION",
@@ -132,11 +155,28 @@
       "artifact": "reconciliation/DATASELF-CUSTODY-RECHECK-2026-12-22.md",
       "source_state": "PRESENT",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED",
       "dependencies": [
         "DATASELF-GOVERNANCE",
         "DATASELF-PROCESSOR-ADAPTER"
-      ]
+      ],
+      "source_custody_ref": "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP"
+    },
+    {
+      "node_id": "GENESIS-REALITY-UNESTABLISHED",
+      "domain": "Genesis runtime identity and canonical implementation",
+      "role": "Historically observed GENESIS runtime on OURSELFMAC; no canonical GENESIS contract or implementation source established by the ODG inspection",
+      "source": {
+        "kind": "HOST_RUNTIME",
+        "repository": "UNESTABLISHED",
+        "revision_ref": "UNESTABLISHED"
+      },
+      "artifact": "GENESIS runtime observation only; canonical contract and implementation source not established",
+      "source_state": "UNVERIFIED",
+      "runtime_state": "UNKNOWN",
+      "source_custody_ref": "UNASSIGNED-SOURCE-CUSTODY",
+      "ownership_ref": "GENESIS-OWNERSHIP-UNESTABLISHED",
+      "dependencies": []
     },
     {
       "node_id": "ODG-SELFGRAPH-GOVERNANCE",
@@ -151,8 +191,9 @@
       "artifact": "reconciliation/SELFGRAPH-SOURCE-MATRIX.md",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
-      "dependencies": []
+      "dependencies": [],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "OSOS-ADMISSION-LIFECYCLE",
@@ -167,11 +208,12 @@
       "artifact": "OSOS/ADMISSION/LIFECYCLE/lifecycle-stage-event.schema.v1.json",
       "source_state": "CANDIDATE",
       "runtime_state": "TEST_ONLY",
-      "owner_ref": "FOUNDER-DECLARATION-ONLY",
       "dependencies": [
         "OSOS-ROOT",
         "SELFGRAPH-SESSION-CONTRACT"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP"
     },
     {
       "node_id": "OSOS-ROOT",
@@ -186,7 +228,25 @@
       "artifact": "CONSTITUTION/OSOS-OURSELF-FOUNDATIONAL-RELATIONSHIP-v0.1.md",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": [],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP"
+    },
+    {
+      "node_id": "OURPROCESSORSELF-MAINLINE-BOOT",
+      "domain": "Processor mainline boot and witness contracts",
+      "role": "Mainline boot and runtime witness artifacts; authority/effect boundaries still require reconciliation",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/OURPROCESSORSELF.git",
+        "revision_ref": "main",
+        "commit": "d7b4573ee4fea2287caa33c046867e688f906391"
+      },
+      "artifact": "src/boot.mjs; BOOT.md; runtime/modelself-runtime-witness.json",
+      "source_state": "PRESENT",
+      "runtime_state": "TEST_ONLY",
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP",
       "dependencies": []
     },
     {
@@ -202,11 +262,12 @@
       "artifact": "src/boot.mjs; src/continuity/*; src/storage/posix-filesystem-cas.mjs",
       "source_state": "PRESENT",
       "runtime_state": "TEST_ONLY",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "DATASELF-GOVERNANCE",
         "OSOS-ADMISSION-LIFECYCLE"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP"
     },
     {
       "node_id": "OURSELF-DISTRIBUTION",
@@ -221,13 +282,14 @@
       "artifact": "reconciliation/component-ownership.yaml",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "FOUNDER-DECLARATION-ONLY",
       "dependencies": [
         "OSOS-ROOT",
         "SELFGRAPH-SESSION-CONTRACT",
         "DATASELF-GOVERNANCE",
         "OSOS-ADMISSION-LIFECYCLE"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "OURSELF-LIVE-APP",
@@ -241,11 +303,12 @@
       "artifact": "pages: index, discover, studio, room; types: Profile, Creator Profile, Live Room; room lifecycle workflows: schedule/cancel, Daily create-room/token/join/delete candidate; Daily plugin 4.6.4 installed.",
       "source_state": "PRESENT",
       "runtime_state": "NOT_DEPLOYED",
-      "owner_ref": "FOUNDER-DECLARATION-ONLY",
       "dependencies": [
         "OSOS-ADMISSION-LIFECYCLE",
         "DATASELF-GOVERNANCE"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "OURSELF-LIVE-DAILY-PLUGIN",
@@ -259,10 +322,11 @@
       "artifact": "plugin: Daily Video Conferencing & Chat; server-side create-room/token/delete actions and client-side join action",
       "source_state": "PRESENT",
       "runtime_state": "NOT_PROVISIONED",
-      "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
       "dependencies": [
         "OURSELF-LIVE-APP"
-      ]
+      ],
+      "source_custody_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "ownership_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED"
     },
     {
       "node_id": "OURSELF-LIVE-SESSION-LIFECYCLE",
@@ -276,13 +340,14 @@
       "artifact": "room page workflow IDs: bTGUf999, bTGUh999, bTGUj999, bTGUl999, bTGUn999; elements: bTGUX999, bTGUZ999, bTGUb999, bTGUV999",
       "source_state": "CANDIDATE",
       "runtime_state": "TEST_ONLY",
-      "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
       "dependencies": [
         "OURSELF-LIVE-APP",
         "OURSELF-LIVE-DAILY-PLUGIN",
         "OSOS-ADMISSION-LIFECYCLE",
         "DATASELF-GOVERNANCE"
-      ]
+      ],
+      "source_custody_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "ownership_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED"
     },
     {
       "node_id": "OURSELFD-DAEMON",
@@ -297,10 +362,11 @@
       "artifact": "runtime/ourselfd/daemon.js",
       "source_state": "PRESENT",
       "runtime_state": "NOT_ADMITTED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "OSOS-ROOT"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "POINTERSELF-RESOLVER",
@@ -315,10 +381,11 @@
       "artifact": "services/social-core/pointerself.mjs",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_DEPLOYED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "SOCIAL-CORE-SELFGRAPH"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "REALI-SELF-JURISDICTION-CONTRACT",
@@ -333,8 +400,9 @@
       "artifact": "specifications/selfgraph-realiself/README.md",
       "source_state": "PRESENT",
       "runtime_state": "TEST_ONLY",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
-      "dependencies": []
+      "dependencies": [],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "SELFCOMM-EVENT-TAILER",
@@ -349,8 +417,9 @@
       "artifact": "runtime/selfgraph.py",
       "source_state": "PRESENT",
       "runtime_state": "UNKNOWN",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
-      "dependencies": []
+      "dependencies": [],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "SELFGRAPH-SESSION-CONTRACT",
@@ -365,10 +434,27 @@
       "artifact": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
       "source_state": "PRESENT",
       "runtime_state": "TEST_ONLY",
-      "owner_ref": "FOUNDER-DECLARATION-ONLY",
       "dependencies": [
         "OSOS-ROOT"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP"
+    },
+    {
+      "node_id": "SELFPI-DEVICE-REALITY-UNVERIFIED",
+      "domain": "Physical device reality reference",
+      "role": "Raspberry Pi device reference only; exact repository and current physical recontact unverified",
+      "source": {
+        "kind": "HOST_RUNTIME",
+        "repository": "UNVERIFIED",
+        "revision_ref": "UNVERIFIED"
+      },
+      "artifact": "SELFPI / OURSELFPIMAC device identity and current recontact not established",
+      "source_state": "UNVERIFIED",
+      "runtime_state": "UNKNOWN",
+      "source_custody_ref": "UNASSIGNED-SOURCE-CUSTODY",
+      "ownership_ref": "SELFPI-IDENTITY-OWNERSHIP-UNVERIFIED",
+      "dependencies": []
     },
     {
       "node_id": "SELFTELLIGENCE-ALCHEMY",
@@ -383,10 +469,11 @@
       "artifact": "src/selfthought.mjs",
       "source_state": "PRESENT",
       "runtime_state": "UNKNOWN",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "ALCHEMYGENESIS-GRAPH"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "SOCIAL-CORE-POSTGRES-PROJECTION",
@@ -401,11 +488,12 @@
       "artifact": "services/social-core/selfgraph-postgres.mjs",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_DEPLOYED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "SOCIAL-CORE-SELFGRAPH",
         "DATASELF-GOVERNANCE"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     },
     {
       "node_id": "SOCIAL-CORE-SELFGRAPH",
@@ -420,47 +508,83 @@
       "artifact": "services/social-core/selfgraph.mjs",
       "source_state": "CANDIDATE",
       "runtime_state": "NOT_DEPLOYED",
-      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "dependencies": [
         "DATASELF-GOVERNANCE"
-      ]
+      ],
+      "source_custody_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "ownership_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED"
     }
   ],
   "ownership": [
     {
       "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
       "scope": "Bubble application source, app version, data, privacy and deployment controls",
-      "role": "Bubble app custodian",
+      "role": "Bubble app source custodian",
       "verification": "UNVERIFIED",
       "authority_ceiling": "App structure and development-version access do not prove production deployment rights, data export, or media-provider custody."
     },
     {
+      "owner_ref": "EXISTING-REPOSITORY-RETAINS-SOURCE-OWNERSHIP",
+      "scope": "DATASELF, OSOS, OURPROCESSORSELF and CLOUD-001 source repositories as recorded in ODG-001",
+      "role": "Existing repository source owner",
+      "verification": "SOURCE_OBSERVED",
+      "authority_ceiling": "Integration does not transfer source ownership. Repository source ownership does not prove legal ownership of the entire subsystem, runtime admission, or production authority."
+    },
+    {
       "owner_ref": "FOUNDER-DECLARATION-ONLY",
-      "scope": "Founder-declared project/product direction and source organization",
-      "role": "Founder / product owner declaration",
+      "scope": "Founder-declared project/product direction and scope",
+      "role": "Founder declaration",
       "verification": "DECLARED",
-      "authority_ceiling": "Does not establish OSOS constitutional ratification, third-party account custody, production signing authority, independent custody, or independent witness status."
+      "authority_ceiling": "A founder declaration is not proof of repository custody, legal title, OSOS constitutional ratification, independent custody, or production signing authority."
+    },
+    {
+      "owner_ref": "GENESIS-OWNERSHIP-UNESTABLISHED",
+      "scope": "GENESIS canonical implementation and subsystem ownership",
+      "role": "GENESIS subsystem owner",
+      "verification": "UNVERIFIED",
+      "authority_ceiling": "No canonical GENESIS contract, implementation source, or owner is established by the current repository inspection."
     },
     {
       "owner_ref": "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED",
       "scope": "DATASELF off-host backup, encryption-key custody, restore evidence and failure-domain separation",
       "role": "Independent data custodian",
       "verification": "UNVERIFIED",
-      "authority_ceiling": "No independent custodian, backup destination, or successful restore drill is currently evidenced."
+      "authority_ceiling": "No independent custodian, native replica, independent key custodian, or successful independent restore is evidenced."
     },
     {
       "owner_ref": "INDEPENDENT-WITNESS-NOT-ASSIGNED",
       "scope": "Independent evaluation of actual effects, runtime state and recovery",
       "role": "Independent witness",
       "verification": "UNVERIFIED",
-      "authority_ceiling": "No witness may be inferred from the executor, same host, same credential domain, or a repository test."
+      "authority_ceiling": "A witness cannot be inferred from the executor, same host, same credential domain, provider event, or repository test."
     },
     {
       "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
       "scope": "Git repository credentials, branch protection, release rights and repository administrators",
-      "role": "Source custodian",
+      "role": "Source repository custodian",
+      "verification": "SOURCE_OBSERVED",
+      "authority_ceiling": "Repository presence and commit history do not prove independent repository administration, release authority, or production deployment control."
+    },
+    {
+      "owner_ref": "SELFPI-IDENTITY-OWNERSHIP-UNVERIFIED",
+      "scope": "SELFPI physical device identity, repository identity and current custody",
+      "role": "SELFPI device owner",
       "verification": "UNVERIFIED",
-      "authority_ceiling": "Repository presence and commit history do not prove current account ownership, branch protection, or production deployment authority."
+      "authority_ceiling": "No exact repository, current physical recontact, or independent device custody has been verified."
+    },
+    {
+      "owner_ref": "SUBSYSTEM-OWNERSHIP-UNRESOLVED",
+      "scope": "SELFGRAPH, OURSELFD, SELFTELLIGENCE, BOOTWITNESS, ODG and related multi-repository subsystem ownership",
+      "role": "Subsystem owner",
+      "verification": "UNVERIFIED",
+      "authority_ceiling": "Related source artifacts and repository custody do not establish one owner of the integrated subsystem. Integration does not transfer ownership."
+    },
+    {
+      "owner_ref": "UNASSIGNED-SOURCE-CUSTODY",
+      "scope": "Physical runtime or device references without a verified source repository or current custodian",
+      "role": "Unassigned source/device custodian",
+      "verification": "UNVERIFIED",
+      "authority_ceiling": "No source repository, accountable custodian, or current device recontact is established."
     }
   ],
   "invariants": [
@@ -480,6 +604,10 @@
     "The live-session provider actions remain disabled until OSOS production admission and signed-decision verification are connected; the Daily API key remains in Bubble plugin settings and is never stored on a Live Room.",
     "The current Bubble application is a test-version candidate and is not deployed to the live version.",
     "The OSOS six-stage lifecycle schema, validator and test-only file-journal support are merged to the OURSYSTEMSELFOPERATIN main branch; this is source integration, not production OSOS admission.",
-    "The canonical SELFGRAPH registry is the ecosystem source index; component-specific graphs and contracts remain separate subgraphs with their own owner and authority boundaries."
+    "The canonical SELFGRAPH registry is the ecosystem source index; component-specific graphs and contracts remain separate subgraphs with their own owner and authority boundaries.",
+    "Source custody and subsystem ownership are separate registry references; repository custody must never be substituted for subsystem ownership.",
+    "GENESIS source and ownership remain unestablished; SELFPI repository, identity and current physical recontact remain unverified.",
+    "ODG-001 source reconciliation reports SELFGRAPH, OURSELFD, SELFTELLIGENCE and BOOTWITNESS subsystem ownership unresolved; related artifacts do not establish one integrated owner.",
+    "DATASELF, OSOS, OURPROCESSORSELF and CLOUD-001 retain existing repository source ownership as declared in ODG-001; this does not establish production authority or whole-subsystem legal ownership."
   ]
 }
