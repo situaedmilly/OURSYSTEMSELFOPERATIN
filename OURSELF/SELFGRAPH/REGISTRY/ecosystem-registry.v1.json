@@ -1,12 +1,12 @@
 {
   "schema": "ourself.selfgraph.ecosystem-registry.v1",
   "registry_id": "OURSELF-SELFGRAPH-CANONICAL-001",
-  "revision": 2,
+  "revision": 3,
   "status": "CANDIDATE",
   "created_at": "2026-12-22T00:00:00.000Z",
   "canonical_graph": {
     "graph_id": "OURSELF-ECOSYSTEM-GRAPH",
-    "graph_revision": "0.1.1-candidate",
+    "graph_revision": "0.1.2-candidate",
     "graph_schema_ref": "OURSELF/SELFGRAPH/REGISTRY/ecosystem-registry.schema.v1.json",
     "session_schema_ref": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
     "authority_status": "PROPOSED_NOT_RATIFIED"
@@ -122,14 +122,14 @@
     {
       "node_id": "DATASELF-ROOT-CUSTODY-RECONCILIATION",
       "domain": "DATASELF physical root, persistence and recovery evidence",
-      "role": "Current D1 root inventory, stale state pointer, no objects/journal, no independent custodian/replica",
+      "role": "Read-only recontact of the exact DATASELF root, adapter registration, D1 evidence, stale state pointer and secondary-runtime reachability.",
       "source": {
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-distribution.git",
         "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
-        "commit": "d515a89d864bf3168ebfd8ea33d16816c8028beb"
+        "commit": "414eaafe23c09fda287f454ff8b747c13d216564"
       },
-      "artifact": "reconciliation/DATASELF-CUSTODY-RECONCILIATION.md",
+      "artifact": "reconciliation/DATASELF-CUSTODY-RECHECK-2026-12-22.md",
       "source_state": "PRESENT",
       "runtime_state": "NOT_ADMITTED",
       "owner_ref": "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED",
@@ -146,7 +146,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-distribution.git",
         "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
-        "commit": "d515a89d864bf3168ebfd8ea33d16816c8028beb"
+        "commit": "414eaafe23c09fda287f454ff8b747c13d216564"
       },
       "artifact": "reconciliation/SELFGRAPH-SOURCE-MATRIX.md",
       "source_state": "CANDIDATE",
@@ -216,7 +216,7 @@
         "kind": "GIT",
         "repository": "https://github.com/situaedmilly/ourself-distribution.git",
         "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
-        "commit": "d515a89d864bf3168ebfd8ea33d16816c8028beb"
+        "commit": "414eaafe23c09fda287f454ff8b747c13d216564"
       },
       "artifact": "reconciliation/component-ownership.yaml",
       "source_state": "CANDIDATE",
@@ -238,11 +238,48 @@
         "repository": "ourself-live",
         "revision_ref": "test (Main; development version; no development branch entitlement)"
       },
-      "artifact": "pages: index, discover, studio, room; types: Profile, Creator Profile, Live Room",
+      "artifact": "pages: index, discover, studio, room; types: Profile, Creator Profile, Live Room; room lifecycle workflows: schedule/cancel, Daily create-room/token/join/delete candidate; Daily plugin 4.6.4 installed.",
       "source_state": "PRESENT",
       "runtime_state": "NOT_DEPLOYED",
       "owner_ref": "FOUNDER-DECLARATION-ONLY",
       "dependencies": [
+        "OSOS-ADMISSION-LIFECYCLE",
+        "DATASELF-GOVERNANCE"
+      ]
+    },
+    {
+      "node_id": "OURSELF-LIVE-DAILY-PLUGIN",
+      "domain": "Replaceable live-media provider adapter",
+      "role": "Daily Video Conferencing & Chat Bubble plugin v4.6.4 installed; Daily account and API key not configured",
+      "source": {
+        "kind": "BUBBLE",
+        "repository": "ourself-live",
+        "revision_ref": "test (Main; plugin version 4.6.4; API key not configured)"
+      },
+      "artifact": "plugin: Daily Video Conferencing & Chat; server-side create-room/token/delete actions and client-side join action",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_PROVISIONED",
+      "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "OURSELF-LIVE-APP"
+      ]
+    },
+    {
+      "node_id": "OURSELF-LIVE-SESSION-LIFECYCLE",
+      "domain": "Authenticated customer-facing live-session lifecycle",
+      "role": "Bubble candidate state machine: DRAFT \u2192 SCHEDULED \u2192 STARTING \u2192 provider HOST_JOINED evidence \u2192 separately admitted LIVE \u2192 ENDING \u2192 ENDED; provider execution actions disabled pending OSOS production admission and Daily API-key configuration",
+      "source": {
+        "kind": "BUBBLE",
+        "repository": "ourself-live",
+        "revision_ref": "test (Main; development version; no development branch entitlement)"
+      },
+      "artifact": "room page workflow IDs: bTGUf999, bTGUh999, bTGUj999, bTGUl999, bTGUn999; elements: bTGUX999, bTGUZ999, bTGUb999, bTGUV999",
+      "source_state": "CANDIDATE",
+      "runtime_state": "TEST_ONLY",
+      "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "OURSELF-LIVE-APP",
+        "OURSELF-LIVE-DAILY-PLUGIN",
         "OSOS-ADMISSION-LIFECYCLE",
         "DATASELF-GOVERNANCE"
       ]
@@ -438,6 +475,9 @@
     "POINTERSELF navigation is not admission, entitlement, authority or permission to actuate.",
     "A PostgreSQL projection candidate is not a deployed canonical DATASELF runtime.",
     "A processor boot receipt is not an ecosystem boot receipt.",
-    "A bounded witness implementation does not become independent merely because it is named BOOTWITNESS."
+    "A bounded witness implementation does not become independent merely because it is named BOOTWITNESS.",
+    "A Daily joined-meeting event records provider evidence only; it does not set lifecycle LIVE, prove effect, establish an independent witness, or grant OSOS admission.",
+    "The live-session provider actions remain disabled until OSOS production admission and signed-decision verification are connected; the Daily API key remains in Bubble plugin settings and is never stored on a Live Room.",
+    "The current Bubble application is a test-version candidate and is not deployed to the live version."
   ]
 }

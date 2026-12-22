@@ -87,3 +87,13 @@ test("canonical pointer rejects traversal and an authority-promoted pointer", as
     await assert.rejects(resolveCanonicalPointer({ root: temp }), /CANONICAL_POINTER_PATH_INVALID/);
   } finally { await rm(temp, { recursive: true, force: true }); }
 });
+
+test("live-session candidate keeps provider observation separate from OSOS admission and effect", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const live = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-SESSION-LIFECYCLE");
+  const media = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-DAILY-PLUGIN");
+  assert.equal(live.runtime_state, "TEST_ONLY");
+  assert.equal(media.runtime_state, "NOT_PROVISIONED");
+  assert.match(live.role, /provider HOST_JOINED evidence.*separately admitted LIVE/);
+  assert.match(live.role, /provider execution actions disabled/);
+});
