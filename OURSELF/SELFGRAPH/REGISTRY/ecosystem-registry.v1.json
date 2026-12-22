@@ -1,0 +1,483 @@
+{
+  "schema": "ourself.selfgraph.ecosystem-registry.v1",
+  "registry_id": "OURSELF-SELFGRAPH-CANONICAL-001",
+  "revision": 3,
+  "status": "CANDIDATE",
+  "created_at": "2026-12-22T00:00:00.000Z",
+  "canonical_graph": {
+    "graph_id": "OURSELF-ECOSYSTEM-GRAPH",
+    "graph_revision": "0.1.2-candidate",
+    "graph_schema_ref": "OURSELF/SELFGRAPH/REGISTRY/ecosystem-registry.schema.v1.json",
+    "session_schema_ref": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
+    "authority_status": "PROPOSED_NOT_RATIFIED"
+  },
+  "nodes": [
+    {
+      "node_id": "ALCHEMYGENESIS-CUSTODY-LEDGER",
+      "domain": "ALCHEMYGENESIS source custody and proof ledger",
+      "role": "Historical custody decision referencing the ALCHEMYGENESIS graph digest",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-core.git",
+        "revision_ref": "main",
+        "commit": "8a4a972a9db917c0a2b0aa2296b152d146f41d11"
+      },
+      "artifact": "selfgraph/alchemygenesis/CUSTODY-DECISION-20261007.json",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "ALCHEMYGENESIS-GRAPH"
+      ]
+    },
+    {
+      "node_id": "ALCHEMYGENESIS-GRAPH",
+      "domain": "Cognitive transmutation and ALCHEMYGENESIS canonical graph",
+      "role": "Primary-custody candidate for the ALCHEMYGENESIS graph; not a global SELFGRAPH authority by itself",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/Cognitive-Transmutation-Core.git",
+        "revision_ref": "alchemy/realself-runtime-v0.1",
+        "commit": "93e47617029d23cf95c2776559026f9a29c9bac6"
+      },
+      "artifact": "selfgraph/alchemygenesis/SELFGRAPH-ALCHEMYGENESIS-LAUNCH-001.canonical.json",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "node_id": "ALCHEMYGENESIS-RECONTACT",
+      "domain": "ALCHEMYGENESIS communication and recontact evidence",
+      "role": "Historical communication/recontact decision; does not prove current live custody",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/self-communication.git",
+        "revision_ref": "main",
+        "commit": "f14ff8a46dacec7443828e84e5343ba0715d3504"
+      },
+      "artifact": "selfgraph/alchemygenesis/CUSTODY-DECISION-20261007.json",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "ALCHEMYGENESIS-GRAPH"
+      ]
+    },
+    {
+      "node_id": "BOOTWITNESS-OBSERVER",
+      "domain": "Bounded observation and execution reconciliation",
+      "role": "Kernel-owned bounded witness candidate; process output is not independent witness",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-agent-bridge-kernel.git",
+        "revision_ref": "main",
+        "commit": "f3f8c9024f623a3fd464fc60c0c910841c8382e6"
+      },
+      "artifact": "persistence/execution-witness.js",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "INDEPENDENT-WITNESS-NOT-ASSIGNED",
+      "dependencies": [
+        "OURSELFD-DAEMON"
+      ]
+    },
+    {
+      "node_id": "DATASELF-GOVERNANCE",
+      "domain": "Canonical data contracts, reality assignments and recovery governance",
+      "role": "Sovereign envelope and append-only transition journal contract",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/OURSELF-DATABASE-ESTATE.git",
+        "revision_ref": "main",
+        "commit": "2c82fc02c5297cf20453aaa667fa56954923d302"
+      },
+      "artifact": "SCHEMAS/ourdata-envelope.v1.schema.json",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_PROVISIONED",
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": [
+        "OSOS-ROOT"
+      ]
+    },
+    {
+      "node_id": "DATASELF-PROCESSOR-ADAPTER",
+      "domain": "Content-addressed persistence and deterministic continuity verification",
+      "role": "POSIX filesystem CAS and REVERSELF continuity processor",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/OURPROCESSORSELF.git",
+        "revision_ref": "reality/reverself-gate-8-3-pr12-correction",
+        "commit": "0f21db4b52dce10234ce16665e2b24d43cb6b442"
+      },
+      "artifact": "src/storage/posix-filesystem-cas.mjs",
+      "source_state": "PRESENT",
+      "runtime_state": "TEST_ONLY",
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": [
+        "DATASELF-GOVERNANCE",
+        "OSOS-ADMISSION-LIFECYCLE"
+      ]
+    },
+    {
+      "node_id": "DATASELF-ROOT-CUSTODY-RECONCILIATION",
+      "domain": "DATASELF physical root, persistence and recovery evidence",
+      "role": "Read-only recontact of the exact DATASELF root, adapter registration, D1 evidence, stale state pointer and secondary-runtime reachability.",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-distribution.git",
+        "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
+        "commit": "414eaafe23c09fda287f454ff8b747c13d216564"
+      },
+      "artifact": "reconciliation/DATASELF-CUSTODY-RECHECK-2026-12-22.md",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED",
+      "dependencies": [
+        "DATASELF-GOVERNANCE",
+        "DATASELF-PROCESSOR-ADAPTER"
+      ]
+    },
+    {
+      "node_id": "ODG-SELFGRAPH-GOVERNANCE",
+      "domain": "Distribution identity, subsystem reconciliation and evidence topology",
+      "role": "Cross-repository source matrix and component-ownership register; not the social graph or constitutional authority",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-distribution.git",
+        "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
+        "commit": "414eaafe23c09fda287f454ff8b747c13d216564"
+      },
+      "artifact": "reconciliation/SELFGRAPH-SOURCE-MATRIX.md",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "node_id": "OSOS-ADMISSION-LIFECYCLE",
+      "domain": "Authority-to-witness admission chain",
+      "role": "Six-stage lifecycle event schema and candidate validator",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/OURSYSTEMSELFOPERATIN.git",
+        "revision_ref": "founder/osos-six-stage-lifecycle-v0.1",
+        "commit": "17156cb54ab2641fd3288867038b042ea37bcb9f"
+      },
+      "artifact": "OSOS/ADMISSION/LIFECYCLE/lifecycle-stage-event.schema.v1.json",
+      "source_state": "CANDIDATE",
+      "runtime_state": "TEST_ONLY",
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": [
+        "OSOS-ROOT",
+        "SELFGRAPH-SESSION-CONTRACT"
+      ]
+    },
+    {
+      "node_id": "OSOS-ROOT",
+      "domain": "Constitutional governance and operating relationship",
+      "role": "Proposed constitutional root; existing constitution remains controlling until ratified",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/OURSYSTEMSELFOPERATIN.git",
+        "revision_ref": "selttelligence/chamboxreality-schema-conformance-v0.1",
+        "commit": "17feac0226c6165a8a496f0942a16b64438a6923"
+      },
+      "artifact": "CONSTITUTION/OSOS-OURSELF-FOUNDATIONAL-RELATIONSHIP-v0.1.md",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": []
+    },
+    {
+      "node_id": "OURPROCESSORSELF-RUNTIME",
+      "domain": "OURSELF processor and continuity runtime",
+      "role": "Processor boot and REVERSELF continuity processor; not an ecosystem boot receipt",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/OURPROCESSORSELF.git",
+        "revision_ref": "reality/reverself-gate-8-3-pr12-correction",
+        "commit": "0f21db4b52dce10234ce16665e2b24d43cb6b442"
+      },
+      "artifact": "src/boot.mjs; src/continuity/*; src/storage/posix-filesystem-cas.mjs",
+      "source_state": "PRESENT",
+      "runtime_state": "TEST_ONLY",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "DATASELF-GOVERNANCE",
+        "OSOS-ADMISSION-LIFECYCLE"
+      ]
+    },
+    {
+      "node_id": "OURSELF-DISTRIBUTION",
+      "domain": "Reproducible installation and bootstrap",
+      "role": "Distribution source repository; local clone and clean-host recovery not yet verified",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-distribution.git",
+        "revision_ref": "founder/odg001-selfgraph-reconciliation-v1",
+        "commit": "414eaafe23c09fda287f454ff8b747c13d216564"
+      },
+      "artifact": "reconciliation/component-ownership.yaml",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": [
+        "OSOS-ROOT",
+        "SELFGRAPH-SESSION-CONTRACT",
+        "DATASELF-GOVERNANCE",
+        "OSOS-ADMISSION-LIFECYCLE"
+      ]
+    },
+    {
+      "node_id": "OURSELF-LIVE-APP",
+      "domain": "Customer-facing creator and live-session product",
+      "role": "Bubble application with authenticated account, creator profile and private room-draft flows",
+      "source": {
+        "kind": "BUBBLE",
+        "repository": "ourself-live",
+        "revision_ref": "test (Main; development version; no development branch entitlement)"
+      },
+      "artifact": "pages: index, discover, studio, room; types: Profile, Creator Profile, Live Room; room lifecycle workflows: schedule/cancel, Daily create-room/token/join/delete candidate; Daily plugin 4.6.4 installed.",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_DEPLOYED",
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": [
+        "OSOS-ADMISSION-LIFECYCLE",
+        "DATASELF-GOVERNANCE"
+      ]
+    },
+    {
+      "node_id": "OURSELF-LIVE-DAILY-PLUGIN",
+      "domain": "Replaceable live-media provider adapter",
+      "role": "Daily Video Conferencing & Chat Bubble plugin v4.6.4 installed; Daily account and API key not configured",
+      "source": {
+        "kind": "BUBBLE",
+        "repository": "ourself-live",
+        "revision_ref": "test (Main; plugin version 4.6.4; API key not configured)"
+      },
+      "artifact": "plugin: Daily Video Conferencing & Chat; server-side create-room/token/delete actions and client-side join action",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_PROVISIONED",
+      "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "OURSELF-LIVE-APP"
+      ]
+    },
+    {
+      "node_id": "OURSELF-LIVE-SESSION-LIFECYCLE",
+      "domain": "Authenticated customer-facing live-session lifecycle",
+      "role": "Bubble candidate state machine: DRAFT \u2192 SCHEDULED \u2192 STARTING \u2192 provider HOST_JOINED evidence \u2192 separately admitted LIVE \u2192 ENDING \u2192 ENDED; provider execution actions disabled pending OSOS production admission and Daily API-key configuration",
+      "source": {
+        "kind": "BUBBLE",
+        "repository": "ourself-live",
+        "revision_ref": "test (Main; development version; no development branch entitlement)"
+      },
+      "artifact": "room page workflow IDs: bTGUf999, bTGUh999, bTGUj999, bTGUl999, bTGUn999; elements: bTGUX999, bTGUZ999, bTGUb999, bTGUV999",
+      "source_state": "CANDIDATE",
+      "runtime_state": "TEST_ONLY",
+      "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "OURSELF-LIVE-APP",
+        "OURSELF-LIVE-DAILY-PLUGIN",
+        "OSOS-ADMISSION-LIFECYCLE",
+        "DATASELF-GOVERNANCE"
+      ]
+    },
+    {
+      "node_id": "OURSELFD-DAEMON",
+      "domain": "Governed execution daemon and capability membrane",
+      "role": "Existing OURSELFd daemon and bounded read-only capability contract; production admission not established",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-agent-bridge-kernel.git",
+        "revision_ref": "main",
+        "commit": "f3f8c9024f623a3fd464fc60c0c910841c8382e6"
+      },
+      "artifact": "runtime/ourselfd/daemon.js",
+      "source_state": "PRESENT",
+      "runtime_state": "NOT_ADMITTED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "OSOS-ROOT"
+      ]
+    },
+    {
+      "node_id": "POINTERSELF-RESOLVER",
+      "domain": "Purpose-bound social graph navigation",
+      "role": "Navigation pointer resolver; never admission, entitlement or authority",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-ecosystem-cloud.git",
+        "revision_ref": "founder/selfgraph-canonical-v1",
+        "commit": "7d1c0bcc0b192ccfd8c7e8bad08eda306719a07f"
+      },
+      "artifact": "services/social-core/pointerself.mjs",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_DEPLOYED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "SOCIAL-CORE-SELFGRAPH"
+      ]
+    },
+    {
+      "node_id": "REALI-SELF-JURISDICTION-CONTRACT",
+      "domain": "Seventeen-jurisdiction SELFGRAPH instance contract",
+      "role": "RealiSELF instance requirements and validator; admission is a typed cross-graph relation, not an eighteenth graph",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-agent-bridge-kernel.git",
+        "revision_ref": "main",
+        "commit": "f3f8c9024f623a3fd464fc60c0c910841c8382e6"
+      },
+      "artifact": "specifications/selfgraph-realiself/README.md",
+      "source_state": "PRESENT",
+      "runtime_state": "TEST_ONLY",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "node_id": "SELFCOMM-EVENT-TAILER",
+      "domain": "Append-only SELFGRAPH event observation",
+      "role": "JSONL event tailer; not the canonical topology compiler",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/SELFCOMM-SIMPLE-V0.1.git",
+        "revision_ref": "main",
+        "commit": "e0959a1c9ce283a69d1ace4643ea8f49d8af5c64"
+      },
+      "artifact": "runtime/selfgraph.py",
+      "source_state": "PRESENT",
+      "runtime_state": "UNKNOWN",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "node_id": "SELFGRAPH-SESSION-CONTRACT",
+      "domain": "Canonical topology references and isolated session graph",
+      "role": "Session graph schema and ACTIMANIRUN interface",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/OURSYSTEMSELFOPERATIN.git",
+        "revision_ref": "selttelligence/chamboxreality-schema-conformance-v0.1",
+        "commit": "17feac0226c6165a8a496f0942a16b64438a6923"
+      },
+      "artifact": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
+      "source_state": "PRESENT",
+      "runtime_state": "TEST_ONLY",
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "dependencies": [
+        "OSOS-ROOT"
+      ]
+    },
+    {
+      "node_id": "SELFTELLIGENCE-ALCHEMY",
+      "domain": "Cognitive and symbolic synthesis",
+      "role": "Request-bound cognitive transformation candidate; output is not authority or admission",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/Cognitive-Transmutation-Core.git",
+        "revision_ref": "main",
+        "commit": "7c7dcd81a9d6890b0cb6feab2b6ed759fcdcd09f"
+      },
+      "artifact": "src/selfthought.mjs",
+      "source_state": "PRESENT",
+      "runtime_state": "UNKNOWN",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "ALCHEMYGENESIS-GRAPH"
+      ]
+    },
+    {
+      "node_id": "SOCIAL-CORE-POSTGRES-PROJECTION",
+      "domain": "Social graph database projection",
+      "role": "PostgreSQL projection adapter candidate; not validated against a live PostgreSQL deployment",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-ecosystem-cloud.git",
+        "revision_ref": "founder/selfgraph-canonical-v1",
+        "commit": "7d1c0bcc0b192ccfd8c7e8bad08eda306719a07f"
+      },
+      "artifact": "services/social-core/selfgraph-postgres.mjs",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_DEPLOYED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "SOCIAL-CORE-SELFGRAPH",
+        "DATASELF-GOVERNANCE"
+      ]
+    },
+    {
+      "node_id": "SOCIAL-CORE-SELFGRAPH",
+      "domain": "Customer-facing social identity and relationship graph",
+      "role": "ACCOUNT, PROFILE, CREATOR, LIVE_ROOM, CONTENT and COMMUNITY graph validator candidate",
+      "source": {
+        "kind": "GIT",
+        "repository": "https://github.com/situaedmilly/ourself-ecosystem-cloud.git",
+        "revision_ref": "founder/selfgraph-canonical-v1",
+        "commit": "7d1c0bcc0b192ccfd8c7e8bad08eda306719a07f"
+      },
+      "artifact": "services/social-core/selfgraph.mjs",
+      "source_state": "CANDIDATE",
+      "runtime_state": "NOT_DEPLOYED",
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "dependencies": [
+        "DATASELF-GOVERNANCE"
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "owner_ref": "BUBBLE-APP-CUSTODY-UNVERIFIED",
+      "scope": "Bubble application source, app version, data, privacy and deployment controls",
+      "role": "Bubble app custodian",
+      "verification": "UNVERIFIED",
+      "authority_ceiling": "App structure and development-version access do not prove production deployment rights, data export, or media-provider custody."
+    },
+    {
+      "owner_ref": "FOUNDER-DECLARATION-ONLY",
+      "scope": "Founder-declared project/product direction and source organization",
+      "role": "Founder / product owner declaration",
+      "verification": "DECLARED",
+      "authority_ceiling": "Does not establish OSOS constitutional ratification, third-party account custody, production signing authority, independent custody, or independent witness status."
+    },
+    {
+      "owner_ref": "INDEPENDENT-CUSTODIAN-NOT-ASSIGNED",
+      "scope": "DATASELF off-host backup, encryption-key custody, restore evidence and failure-domain separation",
+      "role": "Independent data custodian",
+      "verification": "UNVERIFIED",
+      "authority_ceiling": "No independent custodian, backup destination, or successful restore drill is currently evidenced."
+    },
+    {
+      "owner_ref": "INDEPENDENT-WITNESS-NOT-ASSIGNED",
+      "scope": "Independent evaluation of actual effects, runtime state and recovery",
+      "role": "Independent witness",
+      "verification": "UNVERIFIED",
+      "authority_ceiling": "No witness may be inferred from the executor, same host, same credential domain, or a repository test."
+    },
+    {
+      "owner_ref": "REPOSITORY-CUSTODY-UNVERIFIED",
+      "scope": "Git repository credentials, branch protection, release rights and repository administrators",
+      "role": "Source custodian",
+      "verification": "UNVERIFIED",
+      "authority_ceiling": "Repository presence and commit history do not prove current account ownership, branch protection, or production deployment authority."
+    }
+  ],
+  "invariants": [
+    "This registry is a candidate source-of-truth index, not a ratified constitutional instrument.",
+    "Every canonical node has one declared source reference and one explicit owner reference.",
+    "A source artifact does not imply runtime deployment, admission, durability, effect, or witness.",
+    "No node inherits authority, custody, admission, or witness from a dependency.",
+    "The session SELFGRAPH schema remains distinct from the ecosystem registry schema.",
+    "Any pointer to this registry must bind the exact SHA-256 digest of the registry bytes.",
+    "Unknown, stale, mismatched, or unresolved pointers fail closed.",
+    "ALCHEMYGENESIS, RealiSELF, SELFCOMM, social-core SELFGRAPH, ODG governance SELFGRAPH, custody/recontact records and POINTERSELF retain distinct functional roles.",
+    "POINTERSELF navigation is not admission, entitlement, authority or permission to actuate.",
+    "A PostgreSQL projection candidate is not a deployed canonical DATASELF runtime.",
+    "A processor boot receipt is not an ecosystem boot receipt.",
+    "A bounded witness implementation does not become independent merely because it is named BOOTWITNESS.",
+    "A Daily joined-meeting event records provider evidence only; it does not set lifecycle LIVE, prove effect, establish an independent witness, or grant OSOS admission.",
+    "The live-session provider actions remain disabled until OSOS production admission and signed-decision verification are connected; the Daily API key remains in Bubble plugin settings and is never stored on a Live Room.",
+    "The current Bubble application is a test-version candidate and is not deployed to the live version."
+  ]
+}
