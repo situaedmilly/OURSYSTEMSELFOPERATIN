@@ -1,12 +1,12 @@
 {
   "schema": "ourself.selfgraph.ecosystem-registry.v1.1",
   "registry_id": "OURSELF-SELFGRAPH-CANONICAL-001",
-  "revision": 7,
+  "revision": 8,
   "status": "CANDIDATE",
   "created_at": "2026-12-22T00:00:00.000Z",
   "canonical_graph": {
     "graph_id": "OURSELF-ECOSYSTEM-GRAPH",
-    "graph_revision": "0.2.2-candidate",
+    "graph_revision": "0.2.3-candidate",
     "graph_schema_ref": "OURSELF/SELFGRAPH/REGISTRY/ecosystem-registry.schema.v1.json",
     "session_schema_ref": "OURSELF/SELFGRAPH/session-selfgraph.schema.v0.1.json",
     "authority_status": "PROPOSED_NOT_RATIFIED"
@@ -294,13 +294,13 @@
     {
       "node_id": "OURSELF-LIVE-APP",
       "domain": "Customer-facing creator and live-session product",
-      "role": "Bubble application with authenticated account, creator profile and private room-draft flows",
+      "role": "Bubble customer-facing streaming application candidate; test version only; no production deployment or authenticated live-session execution.",
       "source": {
         "kind": "BUBBLE",
         "repository": "ourself-live",
         "revision_ref": "test (Main; development version; no development branch entitlement)"
       },
-      "artifact": "pages: index, discover, studio, room; types: Profile, Creator Profile, Live Room; room lifecycle workflows: schedule/cancel, Daily create-room/token/join/delete candidate; Daily plugin 4.6.4 installed.",
+      "artifact": "pages: index, discover, studio, room; types: Profile, Creator Profile, Live Room; Daily plugin 4.6.4 installed in test version; API key not configured; not deployed to live version.",
       "source_state": "PRESENT",
       "runtime_state": "NOT_DEPLOYED",
       "dependencies": [
@@ -313,7 +313,7 @@
     {
       "node_id": "OURSELF-LIVE-DAILY-PLUGIN",
       "domain": "Replaceable live-media provider adapter",
-      "role": "Daily Video Conferencing & Chat Bubble plugin v4.6.4 installed; Daily account and API key not configured",
+      "role": "Daily Video Conferencing & Chat plugin v4.6.4 installed; Daily account/API key not configured; create-room, token, join and delete execution actions remain disabled.",
       "source": {
         "kind": "BUBBLE",
         "repository": "ourself-live",
@@ -331,13 +331,13 @@
     {
       "node_id": "OURSELF-LIVE-SESSION-LIFECYCLE",
       "domain": "Authenticated customer-facing live-session lifecycle",
-      "role": "Bubble candidate state machine: DRAFT \u2192 SCHEDULED \u2192 STARTING \u2192 provider HOST_JOINED evidence \u2192 separately admitted LIVE \u2192 ENDING \u2192 ENDED; provider execution actions disabled pending OSOS production admission and Daily API-key configuration",
+      "role": "Test-only live-session state machine: SCHEDULED \u2192 STARTING/private \u2192 provider HOST_JOINED observation; provider event never sets LIVE; provider execution actions remain disabled. LIVE remains unreachable until OSOS production admission, independent effect readback and independent witness are connected.",
       "source": {
         "kind": "BUBBLE",
         "repository": "ourself-live",
         "revision_ref": "test (Main; development version; no development branch entitlement)"
       },
-      "artifact": "room page workflow IDs: bTGUf999, bTGUh999, bTGUj999, bTGUl999, bTGUn999; elements: bTGUX999, bTGUZ999, bTGUb999, bTGUV999",
+      "artifact": "room workflows: bTGUf999 (Start), bTGUh999 (Join), bTGUj999 (End), bTGUl999 (joined-meeting event); UI status text: bTGNT (six-stage gate), bTGUd999 (activation lock); Start/Join/End and Daily create-room/token/join/delete actions disabled.",
       "source_state": "CANDIDATE",
       "runtime_state": "TEST_ONLY",
       "dependencies": [
@@ -612,6 +612,8 @@
     "DATASELF SHA-256 recontact passed for all 10 manifest-listed files; this establishes listed-file integrity only, not native replication, independent custody, production admission, or recovery from loss of OURSELFMAC.",
     "The DATASELF root contains zero content-addressed object files and zero append-only journal records; the independent custodian, independent key custodian and native replica remain unassigned.",
     "Current pinned source heads reconciled: OSOS main ec6e6f5, social-core 3f0c230, OURSELFD/BOOTWITNESS f3f8c90, and ALCHEMYGENESIS/SELFTHOUGHT 93e4761.",
-    "ODG-001 candidate source manifest revision 0.2.0 pins nine repositories and 33 exact Git blob IDs; plan validates and remains BLOCKED with 11 explicit gates. The nine-source boot has not been executed on a clean host."
+    "ODG-001 candidate source manifest revision 0.2.0 pins nine repositories and 33 exact Git blob IDs; plan validates and remains BLOCKED with 11 explicit gates. The nine-source boot has not been executed on a clean host.",
+    "The Bubble room page displays all six OSOS stages as NOT VERIFIED / NOT EVALUATED / NOT GRANTED / NOT EXECUTED / NOT CONFIRMED / NOT ATTESTED. These are static fail-closed labels; no OSOS API or six-stage evidence fields are connected to Bubble.",
+    "Daily joined-meeting event only records provider_session_state_text=HOST_JOINED and provider_started_at_date. It does not change lifecycle_text from STARTING, does not change visibility from PRIVATE, and is not an independent witness."
   ]
 }

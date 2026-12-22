@@ -97,8 +97,8 @@ test("live-session candidate keeps provider observation separate from OSOS admis
   const media = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-DAILY-PLUGIN");
   assert.equal(live.runtime_state, "TEST_ONLY");
   assert.equal(media.runtime_state, "NOT_PROVISIONED");
-  assert.match(live.role, /provider HOST_JOINED evidence.*separately admitted LIVE/);
-  assert.match(live.role, /provider execution actions disabled/);
+  assert.match(live.role, /provider event never sets LIVE/);
+  assert.match(live.role, /provider execution actions remain disabled/);
 });
 
 test("OSOS lifecycle contract resolves to the integrated mainline source revision", async () => {
@@ -154,4 +154,16 @@ test("canonical registry follows the current pinned OSOS, social-core, OURSELFD 
     const node = registry.nodes.find((item) => item.node_id === id);
     assert.equal(node.source.commit, commit, `stale source pin for ${id}`);
   }
+});
+
+test("streaming product remains test-only and provider join cannot promote LIVE", async () => {
+  const registry = JSON.parse(await readFile(path.join(root, registryPath), "utf8"));
+  const app = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-APP");
+  const media = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-DAILY-PLUGIN");
+  const lifecycle = registry.nodes.find((node) => node.node_id === "OURSELF-LIVE-SESSION-LIFECYCLE");
+  assert.equal(app.runtime_state, "NOT_DEPLOYED");
+  assert.equal(media.runtime_state, "NOT_PROVISIONED");
+  assert.equal(lifecycle.runtime_state, "TEST_ONLY");
+  assert.match(lifecycle.role, /provider event never sets LIVE/);
+  assert.match(lifecycle.artifact, /bTGNT.*bTGUd999/);
 });
