@@ -2,7 +2,7 @@
 
 **Register ID:** OSOS-PREDECESSOR-DISCOVERY-2026-12-28  
 **Prepared:** 2026-12-28  
-**Status:** SEARCH PARTIAL · PREDECESSOR NOT LOCATED · NO SUCCESSION DIGEST  
+**Status:** SOURCE RECOVERED · SHA-256 COMPUTED · OWNER AUTHORITY STILL UNVERIFIED  
 **Target:** Controlling predecessor constitution identified in project history as `OURSELF-OS-2051`
 
 ## 1. Search objective
@@ -37,7 +37,19 @@ The Library semantic search returned `OURSELFSHIFT.json`, a historical export co
 
 The Library also contains an “Operating-System Moats in the OURSELF Ecosystem” report describing OSOS as a proposed constitutional governance layer. It distinguishes architectural doctrine from a fully hardened implementation. It is contextual research, not the controlling constitution.
 
-## 4. Current verified candidate lineage
+## 4. Local source recovery
+
+The exact predecessor was recovered from OURSELFMAC at:
+
+`/Users/millysituated/Desktop/OURSELF-ECOSYSTEM/OURSELF-OS/CONSTITUTION/OURSELF-OS-2051.md`
+
+SHA-256: `5c665056dfa46a9e39ea9566f5aecf1bb32b991346a556adeadec93ad2c9e457`.
+
+The containing README names it as the canonical constitution. Its local Git history shows the constitution last changed in commit `05c9c7c0a832a06cf9d81bdb0624e922712b1338`; the doctrine root has no configured remote or tags. Article II.3, Article III, and Article VII require documented owner identity, owner set, decision rights, authenticator binding, approval threshold, and evidence-backed amendment approval. The local doctrine root contains no ownership record. Its 2026-11-03 custody record reports no independent custodian or admissible trust package in the bounded sources it checked.
+
+The recovered file and controlling provisions are documented in `CONSTITUTION/PREDECESSOR-RECOVERY-AND-LINEAGE-RECONCILIATION-2026-12-28.md`.
+
+## 5. Current verified candidate lineage
 
 The current repository contains:
 
@@ -47,28 +59,30 @@ The current repository contains:
 
 None of these is represented as `OURSELF-OS-2051` or as a verified substitute for it.
 
-## 5. Predecessor resolution gate
+## 6. Remaining owner-authority gate
 
 Do not finalize succession or change constitutional state until the following are obtained:
 
-1. Canonical predecessor document or authenticated source export.
-2. Source location and provenance sufficient to establish canonicality.
-3. Exact predecessor bytes and SHA-256 digest.
-4. Evidence of predecessor adoption and effective time.
-5. Its amendment threshold, ratifier identity, succession, emergency suspension, and revocation provisions.
-6. Any intervening amendments or superseding instruments.
-7. Independent verification of the resulting predecessor chain.
+1. Evidence of predecessor adoption/effective status and any intervening amendments.
+2. The complete OSOS owner set and explicit decision rights under Article III.
+3. Independently verified identity-to-authenticator binding for each eligible owner.
+4. The approval threshold and its source instrument.
+5. Key generation, custody, rotation, revocation, compromise, and recovery procedures.
+6. Independent verification and custody receipts.
+7. Exact successor digest, Article VII change schedule, required owner signatures, and effective time.
 
-If the original file is recovered from a local archive, backup, or another repository, preserve the original bytes before conversion or editing. Do not normalize line endings, reformat, or overwrite the source before computing its source digest.
+The predecessor bytes must remain preserved unchanged. The local source was read and hashed without modification.
 
-## 6. Current disposition
+## 7. Current disposition
 
-- Predecessor designation: known from project history.
-- Canonical source: not located in inspected sources.
-- Predecessor digest: not computed.
+- Predecessor designation: located.
+- Canonical source: local OSOS doctrine root, named canonical by its README.
+- Predecessor digest: `5c665056dfa46a9e39ea9566f5aecf1bb32b991346a556adeadec93ad2c9e457`.
 - Predecessor adoption/effective evidence: not verified.
+- Owner set / decision rights / approval threshold: not established.
+- Authenticator binding / independent custody: not established.
 - Successor draft: prepared, not signed, not effective.
 - DATASELF ratification: not established.
 - DATASELF production admission: CLOSED / DEFAULT DENY.
 
-**Conclusion:** Search has narrowed the likely recovery paths but has not resolved the predecessor. The next highest-value retrieval lead is the historical `governance/CONSTITUTIONAL-AMENDMENT-002-DRAFT.md` artifact and the repository / local archive from which that Git-status excerpt originated. It must be inspected before being treated as constitutional lineage.
+**Conclusion:** The predecessor is recovered and hashed. The active blocker has moved from source discovery to Article III owner-and-key binding and Article VII approval qualification. The historical `governance/CONSTITUTIONAL-AMENDMENT-002-DRAFT.md` remains an unrelated retrieval lead unless its repository and jurisdiction are established.
