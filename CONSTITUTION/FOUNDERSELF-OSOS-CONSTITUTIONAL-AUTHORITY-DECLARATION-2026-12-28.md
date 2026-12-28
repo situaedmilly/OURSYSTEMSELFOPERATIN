@@ -46,7 +46,7 @@ The founder's approval threshold is asserted as founder-held authority. No addit
 - Decision and amendment rights: **ASSERTED BY FOUNDER**
 - DATASELF ratification intent: **CONFIRMED**
 - Controlling predecessor constitution and exact digest: **TO BE LOCATED / VERIFIED**
-- Successor amendment: **TO BE PREPARED AGAINST PREDECESSOR**
+- Successor amendment: **DRAFT v0.1 PREPARED; PREDECESSOR RECONCILIATION REQUIRED**
 - Founder cryptographic approval/signature: **NOT YET PROVIDED**
 - Independent review and custody receipts: **NOT YET PROVIDED**
 - Formal constitutional amendment state: **PENDING EVIDENCE**
