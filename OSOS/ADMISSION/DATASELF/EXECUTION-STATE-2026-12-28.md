@@ -94,3 +94,18 @@ The v2 JSON Schema file was parsed as JSON and fetched back from the repository.
 7. Issue a real DATASELF-specific decision and current-status record; verify it from the writer boundary.
 
 No repository mutation, test pass, founder declaration, or local service health result changes the constitutional or production state by itself.
+
+
+## 9. New semantic-verifier implementation increment
+
+Added on this branch:
+
+- `OSOS/ADMISSION/DATASELF/governance/owner-authority-record-verifier-v1.mjs`
+- `OSOS/ADMISSION/DATASELF/test/owner-authority-record-verifier-v1.test.mjs`
+- `OSOS/ADMISSION/DATASELF/governance/owner-authority-record-verifier-v1.md`
+
+The verifier enforces owner-ID uniqueness, eligible-owner membership, threshold mode/count semantics, signer eligibility, duplicate signer/key rejection, owner-to-key ID/fingerprint binding, common canonical-payload digest, cryptographic signature verification through resolved public keys, verifier separation, positive source-evidence predicates, and independent-report binding. It returns an eligibility result only; it does not mutate the record state or issue an OSOS decision.
+
+The verifier deliberately injects the Draft 2020-12 schema validator, RFC 8785 canonicalizer, owner-key resolver, source-evidence verifier, and independent-report verifier. This keeps trust and evidence resolution outside the repository code and avoids pretending a test helper is a production JCS implementation.
+
+The new test file is covered by the existing `npm test` glob. Files were fetched back from the target branch; both owner-record and ratification-envelope schema files parse as JSON. **The Node test suite has not been executed in this increment**, and no runtime test pass is claimed. This verifier is an engineering candidate only; it does not change the owner-authority or DATASELF admission state.
