@@ -114,14 +114,14 @@ export function createDataSelfAdmissionHttpsServer({service,tlsOptions,clientIde
     return send(200,{decision:await service.decide({authenticatedClient:identity,event:payload.event})});
    }
    if(req.method==='GET'&&u.pathname==='/v1/dataself/admissions/decision'){
-    if(u.searchParams.size!==1)fail('OSOS_DATASELF_DECISION_QUERY_INVALID',400);
+    if([...u.searchParams.entries()].length!==1)fail('OSOS_DATASELF_DECISION_QUERY_INVALID',400);
     const byAdmissionRef=u.searchParams.get('admission_ref');const byDecisionId=u.searchParams.get('admission_decision_id');
     if(Boolean(byAdmissionRef)===Boolean(byDecisionId))fail('OSOS_DATASELF_DECISION_QUERY_INVALID',400);
     const decision=byAdmissionRef?await service.getDecisionByAdmissionRef(byAdmissionRef,{authenticatedClient:identity}):await service.getDecision(byDecisionId,{authenticatedClient:identity});
     if(!decision)fail('OSOS_DATASELF_DECISION_NOT_FOUND',404);return send(200,{decision});
    }
    if(req.method==='GET'&&u.pathname==='/v1/dataself/admissions/current-status'){
-    const ref=u.searchParams.get('admission_decision_id');if(!text(ref)||u.searchParams.size!==1)fail('OSOS_DATASELF_STATUS_QUERY_INVALID',400);
+    const ref=u.searchParams.get('admission_decision_id');if(!text(ref)||[...u.searchParams.entries()].length!==1)fail('OSOS_DATASELF_STATUS_QUERY_INVALID',400);
     return send(200,{status:await service.getCurrentStatus(ref,{authenticatedClient:identity})});
    }
    fail('OSOS_DATASELF_ROUTE_NOT_FOUND',404);
