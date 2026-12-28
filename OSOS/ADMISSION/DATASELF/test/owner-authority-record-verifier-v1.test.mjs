@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { verifyOwnerAuthorityRecordV1 } from '../governance/owner-authority-record-verifier-v1.mjs';
 
-const canonicalizeJcs = (value) => Buffer.from(JSON.stringify(value, Object.keys(value).sort()));
+const stableJson = (value) => value === null || typeof value !== 'object' ? JSON.stringify(value) : Array.isArray(value) ? '[' + value.map(stableJson).join(',') + ']' : '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + stableJson(value[key])).join(',') + '}';
+const canonicalizeJcs = (value) => Buffer.from(stableJson(value));
 function fixture() {
   const pair = crypto.generateKeyPairSync('ed25519');
   const owner = {
