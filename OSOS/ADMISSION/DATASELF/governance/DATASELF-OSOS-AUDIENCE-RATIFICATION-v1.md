@@ -134,3 +134,13 @@ These fields must be completed only from independently verified governance and c
 - Witness-key custodian acceptance: ____________________
 - Independent verifier attestation: ____________________
 - Effective UTC timestamp: ____________________
+
+
+## 10. Current ratification ceremony version
+
+The v1 envelope and ceremony specification are retained as historical design artifacts. New DATASELF ratification ceremonies must use:
+
+- `governance/ratification-envelope-v2.schema.json`
+- `governance/DATASELF-OSOS-RATIFICATION-EXECUTION-PROTOCOL-v2.md`
+
+Version 2 binds the effective OSOS constitution, its adoption record, and the independently verified OSOS owner-authority record into the ratification payload. The v2 ceremony remains **NOT RATIFIED** until real owner, key, signature, independent-verification, and custody evidence exists.
