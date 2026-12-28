@@ -63,9 +63,9 @@ The predecessor repository's `EVIDENCE/REVERSELF-GATE02-CROSS-PLATFORM-EXECUTION
 
 ## 5. Reconciliation consequence
 
-The previously prepared FOUNDERSELF successor draft is not yet ready for signature. Its proposed founder-level approval rule must be reconciled with the predecessor's owner-or-owners record and approval-threshold provisions.
+The FOUNDERSELF successor draft v0.2 now explicitly reconciles to the predecessor's Article II.3, Article III, and Article VII. It does not presume a sole-owner threshold. The draft remains not ready for signature because the predecessor's owner set, decision rights, authenticator binding, and approval threshold are not yet established.
 
-The correct next artifact is a verified OSOS ownership and key-binding record. It must identify the eligible owner set and decision rights, bind each owner to an authenticator, define the applicable threshold, and document key custody and recovery. Until that record is verified, no sole-owner threshold may be assumed solely from the founder's assertion.
+The next artifact is a verified OSOS ownership and key-binding record, governed by `CONSTITUTION/OSOS-OWNER-AUTHORITY-RECORD-v1.schema.json` and `CONSTITUTION/OSOS-OWNER-AUTHORITY-RECORD-PROTOCOL-v1.md`. It must identify the complete eligible owner set and decision rights, bind each owner to an authenticator, cite the threshold source, and document key custody and recovery. Until that record is verified, no sole-owner threshold may be assumed solely from the founder's assertion.
 
 This does not reject the founder's FOUNDERSELF declaration. It classifies it accurately as a declared identity/authority claim awaiting the proof required by the controlling constitution.
 
@@ -80,7 +80,7 @@ This does not reject the founder's FOUNDERSELF declaration. It classifies it acc
 - Founder identity-to-key binding: NOT VERIFIED.
 - Owner approval threshold: NOT ESTABLISHED.
 - Independent custodian: NOT IDENTIFIED IN THE EXISTING CUSTODY RECORD.
-- Successor amendment: DRAFT; RECONCILIATION REQUIRED.
+- Successor amendment: DRAFT v0.2; predecessor clauses reconciled; owner authority record required.
 - DATASELF ratification: NOT ESTABLISHED.
 - DATASELF production admission: CLOSED / DEFAULT DENY.
 
