@@ -55,7 +55,8 @@ The current repository contains:
 
 - `CONSTITUTION/OSOS-OURSELF-FOUNDATIONAL-RELATIONSHIP-v0.1.md` — proposed architectural doctrine, explicitly not ratified.
 - `CONSTITUTION/FOUNDERSELF-OSOS-CONSTITUTIONAL-AUTHORITY-DECLARATION-2026-12-28.md` — founder authority assertion and DATASELF ratification intent, not a cryptographic signature.
-- `CONSTITUTION/FOUNDERSELF-OSOS-CONSTITUTIONAL-SUCCESSOR-AMENDMENT-DRAFT-v0.1.md` — successor draft, explicitly not signed or effective.
+- `CONSTITUTION/FOUNDERSELF-OSOS-CONSTITUTIONAL-SUCCESSOR-AMENDMENT-DRAFT-v0.2.md` — predecessor-reconciled successor draft, explicitly not signed or effective.
+- `CONSTITUTION/OSOS-OWNER-AUTHORITY-RECORD-v1.schema.json` and `CONSTITUTION/OSOS-OWNER-AUTHORITY-RECORD-PROTOCOL-v1.md` — schema and evidence/key-binding procedure; no owner record has been created or verified.
 
 None of these is represented as `OURSELF-OS-2051` or as a verified substitute for it.
 
