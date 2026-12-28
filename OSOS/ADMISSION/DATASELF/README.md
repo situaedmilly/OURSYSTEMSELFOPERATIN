@@ -20,3 +20,10 @@ The threshold-aware ceremony is defined by:
 - `governance/DATASELF-OSOS-RATIFICATION-EXECUTION-PROTOCOL-v3.md`
 
 The v2 envelope/protocol are retained as historical artifacts and superseded for new ceremonies because their single-signature shape did not fully represent source-derived multi-owner thresholds. The v3 approval array represents every actual approval; the independent verifier enforces the exact threshold from the verified owner-authority record. No owner set or threshold is assumed by v3.
+
+
+## Founder declaration and verified-owner gate
+
+The FOUNDERSELF owner-authority declaration is established as a first-party governance artifact under CONSTITUTION. It is intentionally distinct from a VERIFIED OSOS owner-authority record. The declaration does not establish the complete owner set, constitutional decision rights, approval threshold, identity-to-key binding, or independent custody.
+
+The DATASELF decision service now fails closed unless the authority registry supplies a RATIFIED DATASELF record bound to the exact audience and policy, a VERIFIED owner-authority record, and an independently verified proof object with exact threshold cardinality and digests. An active registry entry alone is insufficient. The external authority registry and its evidence/key adapters remain an independent production trust boundary and are not deployed by this candidate package.

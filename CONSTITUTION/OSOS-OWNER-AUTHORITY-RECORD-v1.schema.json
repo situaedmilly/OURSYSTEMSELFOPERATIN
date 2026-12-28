@@ -379,7 +379,8 @@
             },
             "required": [
               "mode"
-            ]
+            ],
+            "type": "object"
           }
         },
         "required": [
@@ -392,12 +393,15 @@
             "properties": {
               "eligible_owner_ids": {
                 "minItems": 1,
-                "maxItems": 1
+                "maxItems": 1,
+                "type": "array"
               },
               "required_approvals": {
-                "const": 1
+                "const": 1,
+                "type": "integer"
               }
-            }
+            },
+            "type": "object"
           }
         }
       }

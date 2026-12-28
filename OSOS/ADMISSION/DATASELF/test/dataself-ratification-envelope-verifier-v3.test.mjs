@@ -14,9 +14,10 @@ function fixture(mode='UNANIMOUS') {
     principal_id:id,identity_evidence_refs:['identity-'+id],decision_rights:['audience_policy_ratification'],
     authenticator:{key_id:'key-'+id,public_key_fingerprint_sha256:(i?'b':'a').repeat(64),custody_ref:'custody-'+id}
   }));
-  const eligible = owners.map(o=>o.principal_id);
+  const eligible = mode === 'SINGLE_OWNER' ? ['owner-a'] : owners.map(o=>o.principal_id);
+  const requiredApprovals = mode === 'SINGLE_OWNER' ? 1 : mode === 'FIXED_QUORUM' ? 1 : eligible.length;
   const record={state:'VERIFIED',record_id:'owner-record-1',owners,approval_threshold:{
-    mode,eligible_owner_ids:eligible,required_approvals:mode==='SINGLE_OWNER'?1:2,source_ref:'threshold-source'
+    mode,eligible_owner_ids:eligible,required_approvals:requiredApprovals,source_ref:'threshold-source'
   }};
   const envelope={
     record_type:'OSOS_DATASELF_AUDIENCE_RATIFICATION',record_version:'3.0.0',
@@ -32,7 +33,8 @@ function fixture(mode='UNANIMOUS') {
   };
   const payload=structuredClone(envelope);delete payload.approvals;delete payload.independent_verification;
   const bytes=canonicalizeJcs(payload);
-  envelope.approvals=owners.map((owner,i)=>({
+  const approvalOwners = owners.filter(owner => eligible.includes(owner.principal_id)).slice(0, requiredApprovals);
+  envelope.approvals=approvalOwners.map(owner=>{ const i=owners.indexOf(owner); return ({
     principal_id:owner.principal_id,
     identity_verification_ref:'identity-'+owner.principal_id,
     authority_verification_ref:'authority-'+owner.principal_id,
@@ -41,7 +43,7 @@ function fixture(mode='UNANIMOUS') {
     algorithm:'Ed25519',encoding:'base64',
     value:crypto.sign(null,bytes,pairs[i].privateKey).toString('base64'),
     signed_payload_profile:'RFC8785-JCS-EXCLUDING-APPROVALS-AND-INDEPENDENT-VERIFICATION-v3'
-  }));
+  }); });
   const keys=new Map(owners.map((o,i)=>[o.principal_id,{principalId:o.principal_id,keyId:o.authenticator.key_id,fingerprintSha256:o.authenticator.public_key_fingerprint_sha256,active:true,publicKey:pairs[i].publicKey}]));
   const deps={
     validateSchema:async()=>true,canonicalizeJcs,
@@ -51,7 +53,7 @@ function fixture(mode='UNANIMOUS') {
     resolveOwnerKey:async({principalId})=>keys.get(principalId),
     verifyOwnerApprovalAuthority:async({owner,approval})=>({valid:true,principalId:owner.principal_id}),
     verifyAppointmentsAndTrust:async()=>({administratorAppointmentsVerified:true,witnessAppointmentsVerified:true,decisionAndStatusKeyCustodyVerified:true,trustRootsIndependentlyPinned:true,revocationCurrent:true,journalCustodyVerified:true}),
-    verifyIndependentReport:async({payloadSha256})=>({valid:true,payloadSha256,verifierPrincipalId:'independent'}),
+    verifyIndependentReport:async({payloadSha256})=>({valid:true,payloadSha256,reportSha256:'6'.repeat(64),verifierPrincipalId:'independent'}),
     now:()=>Date.parse('2026-12-28T16:00:00.000Z')
   };
   const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -59,7 +61,7 @@ function fixture(mode='UNANIMOUS') {
   // Re-sign after the exact artifact digests are set.
   const signedPayload=structuredClone(envelope);delete signedPayload.approvals;delete signedPayload.independent_verification;
   const signedBytes=canonicalizeJcs(signedPayload);
-  envelope.approvals=owners.map((owner,i)=>({...envelope.approvals[i],value:crypto.sign(null,signedBytes,pairs[i].privateKey).toString('base64')}));
+  envelope.approvals=envelope.approvals.map(approval=>{ const i=owners.findIndex(owner=>owner.principal_id===approval.principal_id); return {...approval,value:crypto.sign(null,signedBytes,pairs[i].privateKey).toString('base64')}; });
   return {envelope,deps,record};
 }
 
@@ -82,4 +84,42 @@ test('rejects a signer without DATASELF ratification rights',async()=>{
 test('rejects unavailable trust custody even with valid owner signatures',async()=>{
  const {envelope,deps}=fixture();deps.verifyAppointmentsAndTrust=async()=>({administratorAppointmentsVerified:false});
  await assert.rejects(()=>verifyDataSelfRatificationEnvelopeV3(envelope,deps),/OSOS_DATASELF_CUSTODY_UNVERIFIED:administratorAppointmentsVerified/);
+});
+
+
+test('accepts a source-verified SINGLE_OWNER threshold with exactly one eligible owner',async()=>{
+ const {envelope,deps}=fixture('SINGLE_OWNER');
+ const result=await verifyDataSelfRatificationEnvelopeV3(envelope,deps);
+ assert.equal(result.valid,true);
+ assert.deepEqual(result.approvalPrincipalIds,['owner-a']);
+ assert.equal(result.requiredApprovals,1);
+});
+
+test('accepts a source-verified FIXED_QUORUM with exact cardinality',async()=>{
+ const {envelope,deps}=fixture('FIXED_QUORUM');
+ const result=await verifyDataSelfRatificationEnvelopeV3(envelope,deps);
+ assert.equal(result.valid,true);
+ assert.equal(result.thresholdMode,'FIXED_QUORUM');
+ assert.equal(result.approvalPrincipalIds.length,1);
+});
+
+test('fails closed with a named dependency error when approval-authority resolver is absent',async()=>{
+ const {envelope,deps}=fixture();
+ delete deps.verifyOwnerApprovalAuthority;
+ await assert.rejects(()=>verifyDataSelfRatificationEnvelopeV3(envelope,deps),
+  /OSOS_DATASELF_RATIFICATION_DEPENDENCY_REQUIRED:verifyOwnerApprovalAuthority/);
+});
+
+test('rejects surplus approvals under an exact FIXED_QUORUM',async()=>{
+ const {envelope,deps}=fixture('FIXED_QUORUM');
+ envelope.approvals.push({
+   ...envelope.approvals[0],
+   principal_id:'owner-b',
+   identity_verification_ref:'identity-owner-b',
+   authority_verification_ref:'authority-owner-b',
+   key_id:'key-owner-b',
+   key_fingerprint:'b'.repeat(64)
+ });
+ await assert.rejects(()=>verifyDataSelfRatificationEnvelopeV3(envelope,deps),
+  /OSOS_DATASELF_FIXED_QUORUM_NOT_MET/);
 });

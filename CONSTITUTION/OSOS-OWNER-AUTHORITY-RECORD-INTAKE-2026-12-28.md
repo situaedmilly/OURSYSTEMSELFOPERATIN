@@ -1,7 +1,7 @@
 # OSOS owner-authority record — evidence intake and establishment status
 
 **Snapshot:** 2026-12-28  
-**Status:** INTAKE OPEN · OWNER SET NOT ESTABLISHED · NO OWNER RECORD RATIFIED  
+**Status:** FOUNDER DECLARATION ESTABLISHED · OWNER SET NOT ESTABLISHED · NO VERIFIED OWNER RECORD / NO RATIFICATION
 **Governed subject:** OURSELF / OSOS under predecessor `OURSELF-OS-2051`
 
 ## 1. Evidence located
@@ -24,14 +24,18 @@ Recorded claims include founder/owner identity, constitutional decision rights, 
 
 Classification: **DECLARED CLAIM / IDENTITY AND OWNERSHIP NOT INDEPENDENTLY VERIFIED**. The declaration is evidence of the user's assertion and intent, not proof under Article II.3 and Article III.
 
-### 1.3 Repository and archive records
+### 1.3 Established founder declaration artifact
+
+The FOUNDERSELF owner-authority declaration has been formally recorded as a first-party declaration artifact in Markdown and machine-readable JSON, with a dedicated Draft 2020-12 schema. Its state is ESTABLISHED_BY_FOUNDER_DECLARATION. The artifact explicitly leaves identity verification, complete owner-set determination, effective constitutional rights, approval threshold, identity-to-key binding, and independent custody unverified/not established. It is not the formal VERIFIED owner-authority record.
+
+### 1.4 Repository and archive records
 
 - The successor draft v0.2 preserves the founder declaration but expressly defers to the verified owner set and threshold.
 - The owner-authority schema/protocol and semantic verifier are candidate engineering artifacts.
 - The Library archive includes historical OURSELFD/AETHERNET signer-recovery discussion and a claimed `OURSELFD_AUTHORITY_V002` identity. That is a separate OURSELFD execution-authority domain. It is not an OSOS owner record, does not prove OSOS ownership, and is not eligible for reuse as an OSOS owner authenticator without independent source evidence.
 - Repository account permissions, commit authorship, local device possession, and local file access are provenance/context only.
 
-### 1.4 Search result
+### 1.5 Search result
 
 The targeted repository and Library searches in this execution surfaced the predecessor constitution, declarations, engineering specifications, and historical authority-recovery material. They did not surface an executed ownership/formation instrument, complete owner register, signed decision-rights schedule, current threshold instrument, or independent identity-to-key custody report sufficient to establish the owner record.
 

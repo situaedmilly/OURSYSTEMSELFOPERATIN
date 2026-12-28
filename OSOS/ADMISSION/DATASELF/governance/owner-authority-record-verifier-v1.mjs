@@ -108,6 +108,10 @@ export async function verifyOwnerAuthorityRecordV1(record, {
         signature.key_id !== owner.authenticator?.key_id) {
       fail('OSOS_OWNER_SIGNATURE_BINDING_INVALID');
     }
+    const signatureBytes = Buffer.from(signature.signature_base64, 'base64');
+    if (signatureBytes.length !== 64 || signatureBytes.toString('base64') !== signature.signature_base64) {
+      fail('OSOS_OWNER_SIGNATURE_ENCODING_INVALID');
+    }
     const key = await resolveOwnerKey({
       principalId: owner.principal_id,
       keyId: owner.authenticator.key_id,
@@ -119,14 +123,14 @@ export async function verifyOwnerAuthorityRecordV1(record, {
         key.keyId !== owner.authenticator.key_id ||
         key.fingerprintSha256 !== owner.authenticator.public_key_fingerprint_sha256 ||
         !key.publicKey ||
-        !crypto.verify(null, canonicalBytes, key.publicKey, Buffer.from(signature.signature_base64, 'base64'))) {
+        !crypto.verify(null, canonicalBytes, key.publicKey, signatureBytes)) {
       fail('OSOS_OWNER_SIGNATURE_CRYPTO_INVALID');
     }
   }
 
-  if (signedPrincipals.size < threshold.required_approvals ||
-      (threshold.mode === 'UNANIMOUS' && signedPrincipals.size !== eligible.length) ||
-      (threshold.mode === 'SINGLE_OWNER' && signedPrincipals.size !== 1)) {
+  if (signedPrincipals.size !== threshold.required_approvals ||
+      (threshold.mode === 'UNANIMOUS' && threshold.required_approvals !== eligible.length) ||
+      (threshold.mode === 'SINGLE_OWNER' && (eligible.length !== 1 || threshold.required_approvals !== 1))) {
     fail('OSOS_OWNER_THRESHOLD_NOT_SATISFIED');
   }
 

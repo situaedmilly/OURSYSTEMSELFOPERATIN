@@ -11,7 +11,7 @@ function fixture({principalOverride={},authorityOverride={},policyOverride={},st
  const journal={async getByAdmissionRef(ref){return rows.find(x=>x.admission_ref===ref)??null;},async getByDecisionId(id){return rows.find(x=>x.decision.admission_decision_id===id)??null;},async append(row){if(rows.some(x=>x.admission_ref===row.admission_ref))return {persisted:false};rows.push(structuredClone(row));return {persisted:true};}};
  const service=createDataSelfAdmissionServiceV1({decisionSigner,statusSigner,journal,clock:()=>Date.parse('2026-12-27T23:30:00.000Z'),
   principalRegistry:{resolve(){return {active:true,clientId:'client-1',principalId:'principal-1',actorId:'actor-1',...principalOverride};}},
-  authorityRegistry:{resolve(){return {active:true,authorityRef:event.authority.admission_ref,audience:DATASELF_AUDIENCE,...authorityOverride};},async currentStatus(){return {status:'ACTIVE',revoked:false,revocationSequence:4,...statusOverride};}},
+  authorityRegistry:{resolve(){return {active:true,authorityRef:event.authority.admission_ref,audience:DATASELF_AUDIENCE,ownerAuthorityRecordState:'VERIFIED',ratification:{state:'RATIFIED',audience:DATASELF_AUDIENCE,policyId:'OSOS-DATASELF-CANONICAL-WRITER-POLICY',policyVersion:'dself-policy-v1',verification:{valid:true,payloadSha256:'1'.repeat(64),ownerRecordSha256:'2'.repeat(64),independentReportSha256:'3'.repeat(64),verifierPrincipalId:'independent-verifier',thresholdMode:'SINGLE_OWNER',eligibleOwnerIds:['founder-principal'],thresholdSourceRef:'executed-owner-instrument',requiredApprovals:1,approvalPrincipalIds:['founder-principal']}},...authorityOverride};},async currentStatus(){return {status:'ACTIVE',revoked:false,revocationSequence:4,...statusOverride};}},
   policy:{audience:DATASELF_AUDIENCE,version:'dself-policy-v1',defaultDecision:'DENY',evaluate({scope}){return {decision:'ADMITTED',scope,...policyOverride};}}
  });
  const authenticatedClient={authenticated:true,clientId:'client-1',principalId:'principal-1',certificateFingerprint:'AA:BB:CC'};
@@ -53,4 +53,20 @@ test('denies decision/status recontact to a different authenticated actor',async
  const stranger={authenticated:true,clientId:'client-2',principalId:'principal-2',certificateFingerprint:'11:22'};
  await assert.rejects(()=>f.service.getDecisionByAdmissionRef(event.authority.admission_ref,{authenticatedClient:stranger}),/OSOS_DATASELF_DECISION_READ_SCOPE_DENIED/);
  await assert.rejects(()=>f.service.getCurrentStatus(d.admission_decision_id,{authenticatedClient:stranger}),/OSOS_DATASELF_DECISION_READ_SCOPE_DENIED/);
+});
+
+
+test('denies an active registry authority when verified owner record or ratification proof is absent',async()=>{
+ const f=fixture({authorityOverride:{ratification:null}});
+ const decision=await f.service.decide({authenticatedClient:f.authenticatedClient,event});
+ assert.equal(decision.decision,'DENIED');
+ const g=fixture({authorityOverride:{ownerAuthorityRecordState:'PROPOSED'}});
+ const other=await g.service.decide({authenticatedClient:g.authenticatedClient,event});
+ assert.equal(other.decision,'DENIED');
+});
+
+test('denies malformed independent ratification evidence even when registry says active',async()=>{
+ const f=fixture({authorityOverride:{ratification:{state:'RATIFIED',audience:DATASELF_AUDIENCE,policyId:'OSOS-DATASELF-CANONICAL-WRITER-POLICY',policyVersion:'dself-policy-v1',verification:{valid:true,payloadSha256:'bad',ownerRecordSha256:'2'.repeat(64),independentReportSha256:'3'.repeat(64),verifierPrincipalId:'independent-verifier',thresholdMode:'SINGLE_OWNER',eligibleOwnerIds:['founder-principal'],thresholdSourceRef:'executed-owner-instrument',requiredApprovals:1,approvalPrincipalIds:['founder-principal']}}}});
+ const decision=await f.service.decide({authenticatedClient:f.authenticatedClient,event});
+ assert.equal(decision.decision,'DENIED');
 });

@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 const fail = (code) => { const error = new Error(code); error.code = code; throw error; };
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const unique = values => new Set(values).size === values.length;
+const isDigest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 export async function verifyDataSelfRatificationEnvelopeV3(envelope, {
@@ -20,7 +21,7 @@ export async function verifyDataSelfRatificationEnvelopeV3(envelope, {
   for (const [name, fn] of Object.entries({
     validateSchema, canonicalizeJcs, resolveDataSelfArtifacts,
     resolveConstitutionChain, resolveVerifiedOwnerRecord, resolveOwnerKey,
-    verifyAppointmentsAndTrust, verifyIndependentReport
+    verifyOwnerApprovalAuthority, verifyAppointmentsAndTrust, verifyIndependentReport
   })) if (typeof fn !== 'function') fail('OSOS_DATASELF_RATIFICATION_DEPENDENCY_REQUIRED:' + name);
 
   if (await validateSchema(envelope) !== true) fail('OSOS_DATASELF_RATIFICATION_SCHEMA_INVALID');
@@ -172,6 +173,7 @@ export async function verifyDataSelfRatificationEnvelopeV3(envelope, {
     custody
   });
   if (independent?.valid !== true ||
+      !isDigest(independent.reportSha256) ||
       independent.payloadSha256 !== payloadSha256 ||
       independent.verifierPrincipalId !== envelope.independent_verification.verifier_principal_id ||
       approvals.some(a => a.principal_id === independent.verifierPrincipalId)) {
@@ -184,8 +186,12 @@ export async function verifyDataSelfRatificationEnvelopeV3(envelope, {
     valid: true,
     ratificationEligibleForOSOSDecision: true,
     payloadSha256,
+    ownerRecordSha256: ownerResult.recordSha256,
+    independentReportSha256: independent.reportSha256,
     approvalPrincipalIds: approvals.map(a => a.principal_id),
     thresholdMode: threshold.mode,
+    eligibleOwnerIds: [...eligible],
+    thresholdSourceRef: threshold.source_ref,
     requiredApprovals: threshold.required_approvals,
     verifierPrincipalId: independent.verifierPrincipalId,
     checkedAt: new Date(time).toISOString(),

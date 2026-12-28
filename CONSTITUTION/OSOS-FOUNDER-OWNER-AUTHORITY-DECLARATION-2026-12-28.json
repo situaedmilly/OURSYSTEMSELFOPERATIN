@@ -1,0 +1,42 @@
+{
+  "record_type": "OSOS_FOUNDER_OWNER_AUTHORITY_DECLARATION",
+  "record_version": "1.0.0",
+  "record_id": "OSOS-FOUNDER-OWNER-AUTHORITY-DECLARATION-2026-12-28",
+  "governed_subject": {
+    "subject_id": "OURSELF-OSOS",
+    "constitution_id": "OURSELF-OS-2051",
+    "constitution_sha256": "5c665056dfa46a9e39ea9566f5aecf1bb32b991346a556adeadec93ad2c9e457",
+    "jurisdiction": "OURSELF / OSOS"
+  },
+  "declarant": {
+    "principal_id": "FOUNDERSELF",
+    "principal_role": "FOUNDER_AND_CLAIMED_OWNER_AUTHORITY",
+    "identity_state": "NOT_INDEPENDENTLY_VERIFIED"
+  },
+  "declaration": {
+    "assertion": "I AM FOUNDERSELF.",
+    "source_type": "FIRST_PARTY_DECLARATION",
+    "source_ref": "OSOS-OWNER-AUTHORITY-RECORD-FOUNDER-DECLARATION-2026-12-28.md"
+  },
+  "claimed_decision_rights": [
+    "founder_governance",
+    "constitutional_amendment_decision",
+    "audience_policy_ratification",
+    "owner_authority_threshold_decision",
+    "custodian_appointment",
+    "delegation",
+    "revocation",
+    "emergency_suspension",
+    "interpretation"
+  ],
+  "verification_boundary": {
+    "complete_owner_set": "NOT_ESTABLISHED",
+    "decision_rights_under_effective_constitution": "NOT_INDEPENDENTLY_VERIFIED",
+    "approval_threshold": "NOT_ESTABLISHED",
+    "identity_to_key_binding": "NOT_ESTABLISHED",
+    "independent_custody": "NOT_ESTABLISHED"
+  },
+  "state": "ESTABLISHED_BY_FOUNDER_DECLARATION",
+  "production_authority": "CLOSED_DEFAULT_DENY",
+  "declared_at": "2026-12-28T18:12:00-05:00"
+}

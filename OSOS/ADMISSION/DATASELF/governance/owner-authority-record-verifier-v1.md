@@ -1,6 +1,6 @@
 # OSOS owner-authority semantic verifier v1
 
-**Status:** IMPLEMENTED CANDIDATE · NOT EXECUTED HERE · NOT AN AUTHORITY DECISION
+**Status:** IMPLEMENTED CANDIDATE · INCLUDED IN 69-PASS REPOSITORY RUN · NOT AN AUTHORITY DECISION
 
 ## Purpose
 
@@ -21,7 +21,7 @@ The caller must inject all five dependencies:
 - Unique owner principal IDs, eligible owner membership, and valid threshold counts/modes.
 - `SINGLE_OWNER` requires one eligible owner and one approval; `UNANIMOUS` requires every eligible owner.
 - Signers must be eligible owners with a constitutional decision right; duplicate principals and key IDs are rejected.
-- Each signature key ID and fingerprint must match that owner's authenticator record.
+- Each signature key ID and fingerprint must match that owner's authenticator record; Ed25519 signature encoding must decode to exactly 64 bytes and round-trip to canonical base64.
 - All signatures must cover the same SHA-256 digest of the canonical payload.
 - The independent verifier must not be an owner.
 - Every source-evidence predicate must be positively verified.

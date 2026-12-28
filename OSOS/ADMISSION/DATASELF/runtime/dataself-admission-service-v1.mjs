@@ -52,8 +52,24 @@ export function createDataSelfAdmissionServiceV1({decisionSigner,statusSigner,au
   const principal=await principalRegistry.resolve?.({clientId:client.clientId,principalId:client.principalId,at:new Date(now).toISOString()});
   const authority=await authorityRegistry.resolve?.({authorityRef:event.authority.admission_ref,at:new Date(now).toISOString()});
   const policyResult=await policy.evaluate?.({scope,principal,authority,authenticatedClient:client,at:new Date(now).toISOString()});
+  const ratification=authority?.ratification;
+  const verification=ratification?.verification;
+  const eligibleOwnerIds=verification?.eligibleOwnerIds;
+  const approvalPrincipalIds=verification?.approvalPrincipalIds;
+  const thresholdShape=Array.isArray(eligibleOwnerIds)&&eligibleOwnerIds.length>0&&new Set(eligibleOwnerIds).size===eligibleOwnerIds.length&&
+   Array.isArray(approvalPrincipalIds)&&approvalPrincipalIds.length===verification.requiredApprovals&&new Set(approvalPrincipalIds).size===approvalPrincipalIds.length&&
+   approvalPrincipalIds.every(id=>eligibleOwnerIds.includes(id))&&text(verification.thresholdSourceRef)&&
+   (verification.thresholdMode==='SINGLE_OWNER'?eligibleOwnerIds.length===1&&verification.requiredApprovals===1&&approvalPrincipalIds.length===1:
+    verification.thresholdMode==='UNANIMOUS'?verification.requiredApprovals===eligibleOwnerIds.length&&approvalPrincipalIds.length===eligibleOwnerIds.length:
+    verification.thresholdMode==='FIXED_QUORUM'?verification.requiredApprovals>=1&&verification.requiredApprovals<=eligibleOwnerIds.length:false);
+  const ratificationVerified=ratification?.state==='RATIFIED'&&ratification.audience===DATASELF_AUDIENCE&&
+   ratification.policyId==='OSOS-DATASELF-CANONICAL-WRITER-POLICY'&&ratification.policyVersion===policy.version&&authority.ownerAuthorityRecordState==='VERIFIED'&&
+   verification?.valid===true&&digest(verification.payloadSha256)&&digest(verification.ownerRecordSha256)&&
+   digest(verification.independentReportSha256)&&text(verification.verifierPrincipalId)&&
+   ['SINGLE_OWNER','UNANIMOUS','FIXED_QUORUM'].includes(verification.thresholdMode)&&
+   Number.isSafeInteger(verification.requiredApprovals)&&verification.requiredApprovals>=1&&thresholdShape;
   const admitted=principal?.active===true&&principal.clientId===client.clientId&&principal.principalId===client.principalId&&principal.actorId===scope.actor_id&&
-   authority?.active===true&&authority.authorityRef===event.authority.admission_ref&&authority.audience===DATASELF_AUDIENCE&&
+   authority?.active===true&&authority.authorityRef===event.authority.admission_ref&&authority.audience===DATASELF_AUDIENCE&&ratificationVerified&&
    policyResult?.decision==='ADMITTED'&&canonicalDataSelfJson(policyResult.scope)===canonicalDataSelfJson(scope);
   const admissionRef=event.authority.admission_ref;const existing=await journal.getByAdmissionRef(admissionRef);
   if(existing){if(existing.event_sha256!==scope.event_sha256||canonicalDataSelfJson(existing.scope)!==canonicalDataSelfJson(scope))fail('OSOS_DATASELF_ADMISSION_REF_CONFLICT',409);return existing.decision;}

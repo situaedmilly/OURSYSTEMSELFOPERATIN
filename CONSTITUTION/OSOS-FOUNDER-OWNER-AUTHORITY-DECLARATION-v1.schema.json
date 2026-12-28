@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ourself.invalid/schemas/osos-founder-owner-authority-declaration-v1.schema.json",
+  "title": "OSOS Founder Owner Authority Declaration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_type","record_version","record_id","governed_subject","declarant","declaration","claimed_decision_rights","verification_boundary","state","declared_at"],
+  "properties": {
+    "record_type": {"const": "OSOS_FOUNDER_OWNER_AUTHORITY_DECLARATION"},
+    "record_version": {"const": "1.0.0"},
+    "record_id": {"type": "string", "minLength": 1},
+    "governed_subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_id","constitution_id","constitution_sha256","jurisdiction"],
+      "properties": {
+        "subject_id": {"const": "OURSELF-OSOS"},
+        "constitution_id": {"const": "OURSELF-OS-2051"},
+        "constitution_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "jurisdiction": {"const": "OURSELF / OSOS"}
+      }
+    },
+    "declarant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal_id","principal_role","identity_state"],
+      "properties": {
+        "principal_id": {"const": "FOUNDERSELF"},
+        "principal_role": {"const": "FOUNDER_AND_CLAIMED_OWNER_AUTHORITY"},
+        "identity_state": {"const": "NOT_INDEPENDENTLY_VERIFIED"}
+      }
+    },
+    "declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assertion","source_type","source_ref"],
+      "properties": {
+        "assertion": {"const": "I AM FOUNDERSELF."},
+        "source_type": {"const": "FIRST_PARTY_DECLARATION"},
+        "source_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "claimed_decision_rights": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["founder_governance","constitutional_amendment_decision","audience_policy_ratification","owner_authority_threshold_decision","custodian_appointment","delegation","revocation","emergency_suspension","interpretation"]}
+    },
+    "verification_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["complete_owner_set","decision_rights_under_effective_constitution","approval_threshold","identity_to_key_binding","independent_custody"],
+      "properties": {
+        "complete_owner_set": {"const": "NOT_ESTABLISHED"},
+        "decision_rights_under_effective_constitution": {"const": "NOT_INDEPENDENTLY_VERIFIED"},
+        "approval_threshold": {"const": "NOT_ESTABLISHED"},
+        "identity_to_key_binding": {"const": "NOT_ESTABLISHED"},
+        "independent_custody": {"const": "NOT_ESTABLISHED"}
+      }
+    },
+    "state": {"const": "ESTABLISHED_BY_FOUNDER_DECLARATION"},
+    "production_authority": {"const": "CLOSED_DEFAULT_DENY"},
+    "declared_at": {"type": "string", "format": "date-time"}
+  }
+}
