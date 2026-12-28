@@ -249,5 +249,7 @@
         }
       }
     }
-  }
+  },
+  "deprecated": true,
+  "x-superseded-by": "ratification-envelope-v3.schema.json"
 }
