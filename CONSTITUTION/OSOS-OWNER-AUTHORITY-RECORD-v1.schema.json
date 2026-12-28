@@ -317,7 +317,8 @@
             "format": "date-time"
           }
         }
-      }
+      },
+      "uniqueItems": true
     },
     "independent_verification": {
       "type": "object",
@@ -365,5 +366,41 @@
         "SUPERSEDED"
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval_threshold": {
+            "properties": {
+              "mode": {
+                "const": "SINGLE_OWNER"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        },
+        "required": [
+          "approval_threshold"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval_threshold": {
+            "properties": {
+              "eligible_owner_ids": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "required_approvals": {
+                "const": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
