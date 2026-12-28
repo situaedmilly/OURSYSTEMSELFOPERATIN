@@ -12,6 +12,7 @@ export async function verifyDataSelfRatificationEnvelopeV3(envelope, {
   resolveConstitutionChain,
   resolveVerifiedOwnerRecord,
   resolveOwnerKey,
+  verifyOwnerApprovalAuthority,
   verifyAppointmentsAndTrust,
   verifyIndependentReport,
   now = () => Date.now()
@@ -51,7 +52,7 @@ export async function verifyDataSelfRatificationEnvelopeV3(envelope, {
   const ownerResult = await resolveVerifiedOwnerRecord(envelope.owner_authority_record);
   const ownerRecord = ownerResult?.record;
   if (ownerResult?.verified !== true || !ownerRecord ||
-      ownerRecord.state !== 'VERIFIED' ||
+      envelope.owner_authority_record.state !== 'VERIFIED' || ownerRecord.state !== 'VERIFIED' ||
       ownerResult.recordSha256 !== envelope.owner_authority_record.sha256 ||
       ownerRecord.record_id !== envelope.owner_authority_record.record_id) {
     fail('OSOS_DATASELF_OWNER_RECORD_NOT_VERIFIED');
@@ -119,6 +120,16 @@ export async function verifyDataSelfRatificationEnvelopeV3(envelope, {
         owner.authenticator?.key_id !== approval.key_id ||
         owner.authenticator?.public_key_fingerprint_sha256 !== approval.key_fingerprint) {
       fail('OSOS_DATASELF_APPROVAL_RIGHT_OR_KEY_BINDING_INVALID');
+    }
+    if (!owner.identity_evidence_refs?.includes(approval.identity_verification_ref)) {
+      fail('OSOS_DATASELF_APPROVAL_IDENTITY_REFERENCE_INVALID');
+    }
+    const authorityEvidence = await verifyOwnerApprovalAuthority({
+      owner, approval, ownerRecord, audience: envelope.audience,
+      policyId: envelope.policy_id, policyVersion: envelope.policy_version
+    });
+    if (authorityEvidence?.valid !== true || authorityEvidence.principalId !== owner.principal_id) {
+      fail('OSOS_DATASELF_APPROVAL_AUTHORITY_EVIDENCE_INVALID');
     }
     const key = await resolveOwnerKey({
       principalId: owner.principal_id,
