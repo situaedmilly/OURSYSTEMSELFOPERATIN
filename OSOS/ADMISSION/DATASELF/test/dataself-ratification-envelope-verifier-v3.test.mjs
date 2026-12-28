@@ -49,6 +49,7 @@ function fixture(mode='UNANIMOUS') {
     resolveConstitutionChain:async()=>({effective:true,constitionSha256:'3'.repeat(64),constitutionSha256:'3'.repeat(64),adoptionRecordSha256:'4'.repeat(64),instrumentId:'OURSELF-OS-2051'}),
     resolveVerifiedOwnerRecord:async()=>({verified:true,record,recordSha256:'5'.repeat(64)}),
     resolveOwnerKey:async({principalId})=>keys.get(principalId),
+    verifyOwnerApprovalAuthority:async({owner,approval})=>({valid:true,principalId:owner.principal_id}),
     verifyAppointmentsAndTrust:async()=>({administratorAppointmentsVerified:true,witnessAppointmentsVerified:true,decisionAndStatusKeyCustodyVerified:true,trustRootsIndependentlyPinned:true,revocationCurrent:true,journalCustodyVerified:true}),
     verifyIndependentReport:async({payloadSha256})=>({valid:true,payloadSha256,verifierPrincipalId:'independent'}),
     now:()=>Date.parse('2026-12-28T16:00:00.000Z')
@@ -59,6 +60,7 @@ function fixture(mode='UNANIMOUS') {
   const signedPayload=structuredClone(envelope);delete signedPayload.approvals;delete signedPayload.independent_verification;
   const signedBytes=canonicalizeJcs(signedPayload);
   envelope.approvals=owners.map((owner,i)=>({...envelope.approvals[i],value:crypto.sign(null,signedBytes,pairs[i].privateKey).toString('base64')}));
+  deps.record=record;
   return {envelope,deps};
 }
 
@@ -75,7 +77,7 @@ test('rejects duplicate signer identities',async()=>{
  await assert.rejects(()=>verifyDataSelfRatificationEnvelopeV3(envelope,deps),/OSOS_DATASELF_APPROVAL_DUPLICATE_OR_EMPTY/);
 });
 test('rejects a signer without DATASELF ratification rights',async()=>{
- const {envelope,deps}=fixture();deps.resolveVerifiedOwnerRecord=async()=>({verified:true,record:{...fixture().deps.record,owners:fixture().deps.record.owners.map(o=>({...o,decision_rights:[]}))},recordSha256:'5'.repeat(64)});
+ const {envelope,deps}=fixture();deps.resolveVerifiedOwnerRecord=async()=>({verified:true,record:{...deps.record,owners:deps.record.owners.map(o=>({...o,decision_rights:[]}))},recordSha256:'5'.repeat(64)});
  await assert.rejects(()=>verifyDataSelfRatificationEnvelopeV3(envelope,deps),/OSOS_DATASELF_APPROVAL_RIGHT_OR_KEY_BINDING_INVALID/);
 });
 test('rejects unavailable trust custody even with valid owner signatures',async()=>{
