@@ -9,9 +9,18 @@ const event={...eventBase,event_sha256:crypto.createHash('sha256').update(canoni
 function fixture({principalOverride={},authorityOverride={},policyOverride={},statusOverride={}}={}){
  const decisionSigner=makeSigner('decision-issuer','decision-key');const statusSigner=makeSigner('status-issuer','status-key');const rows=[];
  const journal={async getByAdmissionRef(ref){return rows.find(x=>x.admission_ref===ref)??null;},async getByDecisionId(id){return rows.find(x=>x.decision.admission_decision_id===id)??null;},async append(row){if(rows.some(x=>x.admission_ref===row.admission_ref))return {persisted:false};rows.push(structuredClone(row));return {persisted:true};}};
+ const proofPair=crypto.generateKeyPairSync('ed25519');
+ const authority={active:true,authorityRef:event.authority.admission_ref,audience:DATASELF_AUDIENCE,ownerAuthorityRecordState:'VERIFIED',ratification:{state:'RATIFIED',audience:DATASELF_AUDIENCE,policyId:'OSOS-DATASELF-CANONICAL-WRITER-POLICY',policyVersion:'dself-policy-v1',verification:{valid:true,payloadSha256:'1'.repeat(64),ownerRecordSha256:'2'.repeat(64),independentReportSha256:'3'.repeat(64),verifierPrincipalId:'independent-verifier',thresholdMode:'SINGLE_OWNER',eligibleOwnerIds:['founder-principal'],thresholdSourceRef:'executed-owner-instrument',requiredApprovals:1,approvalPrincipalIds:['founder-principal']}},...authorityOverride};
+ const proofPayload=Buffer.from(canonicalDataSelfJson(authority));
+ authority.proof={issuerId:'authority-registry',keyId:'authority-registry-key',signature:crypto.sign(null,Buffer.concat([Buffer.from('OURSELF-OSOS-DATASELF-AUTHORITY-PROOF-V1\0'),proofPayload]),proofPair.privateKey).toString('base64')};
+ if(authorityOverride.proofInvalid===true)authority.proof.signature=Buffer.from('invalid').toString('base64');
  const service=createDataSelfAdmissionServiceV1({decisionSigner,statusSigner,journal,clock:()=>Date.parse('2026-12-27T23:30:00.000Z'),
+  verifyAuthorityProof:async({authority,authorityPayloadSha256,expectedAuthorityRef,expectedAudience})=>{
+   const {proof,...payload}=authority;const bytes=Buffer.from(canonicalDataSelfJson(payload));const signature=Buffer.from(proof.signature,'base64');
+   return {valid:signature.length===64&&signature.toString('base64')===proof.signature&&crypto.verify(null,Buffer.concat([Buffer.from('OURSELF-OSOS-DATASELF-AUTHORITY-PROOF-V1\0'),bytes]),proofPair.publicKey,signature),payloadSha256:crypto.createHash('sha256').update(bytes).digest('hex'),authorityRef:payload.authorityRef,audience:payload.audience,independent:true,verifierPrincipalId:'independent-authority-proof-verifier',proofKeyId:proof.keyId};
+  },
   principalRegistry:{resolve(){return {active:true,clientId:'client-1',principalId:'principal-1',actorId:'actor-1',...principalOverride};}},
-  authorityRegistry:{resolve(){return {active:true,authorityRef:event.authority.admission_ref,audience:DATASELF_AUDIENCE,ownerAuthorityRecordState:'VERIFIED',ratification:{state:'RATIFIED',audience:DATASELF_AUDIENCE,policyId:'OSOS-DATASELF-CANONICAL-WRITER-POLICY',policyVersion:'dself-policy-v1',verification:{valid:true,payloadSha256:'1'.repeat(64),ownerRecordSha256:'2'.repeat(64),independentReportSha256:'3'.repeat(64),verifierPrincipalId:'independent-verifier',thresholdMode:'SINGLE_OWNER',eligibleOwnerIds:['founder-principal'],thresholdSourceRef:'executed-owner-instrument',requiredApprovals:1,approvalPrincipalIds:['founder-principal']}},...authorityOverride};},async currentStatus(){return {status:'ACTIVE',revoked:false,revocationSequence:4,...statusOverride};}},
+  authorityRegistry:{resolve(){return authority;},async currentStatus(){return {status:'ACTIVE',revoked:false,revocationSequence:4,...statusOverride};}},
   policy:{audience:DATASELF_AUDIENCE,version:'dself-policy-v1',defaultDecision:'DENY',evaluate({scope}){return {decision:'ADMITTED',scope,...policyOverride};}}
  });
  const authenticatedClient={authenticated:true,clientId:'client-1',principalId:'principal-1',certificateFingerprint:'AA:BB:CC'};
@@ -69,4 +78,16 @@ test('denies malformed independent ratification evidence even when registry says
  const f=fixture({authorityOverride:{ratification:{state:'RATIFIED',audience:DATASELF_AUDIENCE,policyId:'OSOS-DATASELF-CANONICAL-WRITER-POLICY',policyVersion:'dself-policy-v1',verification:{valid:true,payloadSha256:'bad',ownerRecordSha256:'2'.repeat(64),independentReportSha256:'3'.repeat(64),verifierPrincipalId:'independent-verifier',thresholdMode:'SINGLE_OWNER',eligibleOwnerIds:['founder-principal'],thresholdSourceRef:'executed-owner-instrument',requiredApprovals:1,approvalPrincipalIds:['founder-principal']}}}});
  const decision=await f.service.decide({authenticatedClient:f.authenticatedClient,event});
  assert.equal(decision.decision,'DENIED');
+});
+
+
+test('denies authority registry responses without a valid independent proof signature',async()=>{
+ const f=fixture({authorityOverride:{proofInvalid:true}});
+ const decision=await f.service.decide({authenticatedClient:f.authenticatedClient,event});
+ assert.equal(decision.decision,'DENIED');
+});
+
+test('requires an independent authority-proof verifier at service construction',()=>{
+ const f=fixture();
+ assert.throws(()=>createDataSelfAdmissionServiceV1({decisionSigner:f.decisionSigner,statusSigner:f.statusSigner,authorityRegistry:{},principalRegistry:{},policy:{audience:DATASELF_AUDIENCE,defaultDecision:'DENY',version:'x'},journal:{append(){},getByAdmissionRef(){},getByDecisionId(){}}}),/OSOS_DATASELF_AUTHORITY_PROOF_VERIFIER_REQUIRED/);
 });

@@ -160,14 +160,15 @@ Declaration state: ESTABLISHED_BY_FOUNDER_DECLARATION. Identity, complete owner 
 - DATASELF v3 verifier now requires the verifyOwnerApprovalAuthority adapter at the dependency boundary; absence fails with a named dependency error.
 - DATASELF v3 verifier now requires an independently verified report digest and returns the owner-record and independent-report digests in its eligibility result.
 - Formal owner-authority schema strict-compilation defect in its SINGLE_OWNER conditional was corrected (explicit object/array/integer types); owner-authority verifier rejects malformed/noncanonical Ed25519 signature encodings and requires exact approval cardinality for all threshold modes, including FIXED_QUORUM.
-- DATASELF decision service now issues ADMITTED only when the authority registry supplies a RATIFIED record, VERIFIED owner-record state, exact DATASELF audience/policy version, and a valid independent verification result containing owner-record, payload, and report digests plus a threshold-consistent unique approval set. Missing or malformed proof produces DENIED.
+- DATASELF decision service now issues ADMITTED only when the authority registry supplies a RATIFIED record, VERIFIED owner-record state, exact DATASELF audience/policy version, and a valid independent verification result containing owner-record, payload, and report digests plus a threshold-consistent unique approval set.
+- The service additionally requires a separate authority-proof verifier to verify the registry record signature against independently pinned trust roots, check key custody/revocation and verifier separation, and bind the exact authority payload digest. Missing or malformed proof produces DENIED.
 - Service tests now prove that an otherwise active registry authority is denied when ratification/owner verification evidence is absent or malformed.
 
 ### Executed qualification on OURSELFMAC
 
 Environment: Node v22.23.0, macOS ARM64; temporary clone of branch founder/osos-dataself-admission-v1.
 
-- Full repository test command: 69 passed, 0 failed, 0 skipped.
+- Full repository test command after authority-proof signature enforcement: 71 passed, 0 failed, 0 skipped.
 - Strict Draft 2020-12 compilation with date-time format assertions: founder-declaration schema valid; formal owner-authority record schema valid; DATASELF ratification v3 schema valid. The machine-readable founder declaration validates against its schema.
 - Ajv format assertions were loaded for schema compilation.
 - These are candidate-code and fixture qualifications only. Test keys are ephemeral synthetic fixtures. No real owner key, independent custodian, external identity proof, production trust root, production service, or live OSOS decision was created or verified.

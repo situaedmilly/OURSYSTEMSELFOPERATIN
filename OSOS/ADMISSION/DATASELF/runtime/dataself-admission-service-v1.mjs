@@ -39,11 +39,12 @@ function signedBytes(domain,body){return Buffer.concat([domain,Buffer.from(canon
  * adapters backed by external HSM/KMS custody and an independently durable
  * journal. This module creates no keys and is not a deployment or authority.
  */
-export function createDataSelfAdmissionServiceV1({decisionSigner,statusSigner,authorityRegistry,principalRegistry,policy,journal,clock=()=>Date.now(),decisionLifetimeMs=120000,statusLifetimeMs=60000}={}){
+export function createDataSelfAdmissionServiceV1({decisionSigner,statusSigner,authorityRegistry,principalRegistry,policy,journal,verifyAuthorityProof,clock=()=>Date.now(),decisionLifetimeMs=120000,statusLifetimeMs=60000}={}){
  if(!decisionSigner||typeof decisionSigner.sign!=='function'||!text(decisionSigner.issuerId)||!text(decisionSigner.keyId)||decisionSigner.audience!==DATASELF_AUDIENCE)fail('OSOS_DATASELF_DECISION_SIGNER_REQUIRED',500);
  if(!statusSigner||typeof statusSigner.sign!=='function'||!text(statusSigner.issuerId)||!text(statusSigner.keyId)||statusSigner.audience!==DATASELF_AUDIENCE)fail('OSOS_DATASELF_STATUS_SIGNER_REQUIRED',500);
  if(decisionSigner.issuerId===statusSigner.issuerId||decisionSigner.keyId===statusSigner.keyId)fail('OSOS_DATASELF_SIGNER_CUSTODY_NOT_SEPARATED',500);
  if(!authorityRegistry||!principalRegistry||!policy||policy.audience!==DATASELF_AUDIENCE||policy.defaultDecision!=='DENY'||!text(policy.version)||!journal||typeof journal.append!=='function'||typeof journal.getByAdmissionRef!=='function'||typeof journal.getByDecisionId!=='function')fail('OSOS_DATASELF_SERVICE_CONFIGURATION_INVALID',500);
+ if(typeof verifyAuthorityProof!=='function')fail('OSOS_DATASELF_AUTHORITY_PROOF_VERIFIER_REQUIRED',500);
  if(decisionLifetimeMs<1000||decisionLifetimeMs>120000||statusLifetimeMs<1000||statusLifetimeMs>60000)fail('OSOS_DATASELF_LIFETIME_INVALID',500);
  async function decide({authenticatedClient,event}){
   const scope=validateEvent(event);const now=clock();if(!Number.isFinite(now))fail('OSOS_DATASELF_CLOCK_INVALID',500);
@@ -51,6 +52,18 @@ export function createDataSelfAdmissionServiceV1({decisionSigner,statusSigner,au
   if(!client||client.authenticated!==true||!text(client.clientId)||!text(client.principalId)||!text(client.certificateFingerprint))fail('OSOS_DATASELF_MTLS_IDENTITY_REQUIRED',401);
   const principal=await principalRegistry.resolve?.({clientId:client.clientId,principalId:client.principalId,at:new Date(now).toISOString()});
   const authority=await authorityRegistry.resolve?.({authorityRef:event.authority.admission_ref,at:new Date(now).toISOString()});
+  let authorityProofVerified=false;
+  if(authority&&typeof authority==='object'&&!Array.isArray(authority)&&authority.proof&&typeof authority.proof==='object'){
+   const {proof,...authorityPayload}=authority;
+   const authorityPayloadBytes=Buffer.from(canonicalDataSelfJson(authorityPayload));
+   const authorityPayloadSha256=sha(authorityPayloadBytes);
+   const proofResult=await verifyAuthorityProof({authority,authorityPayloadSha256,expectedAuthorityRef:event.authority.admission_ref,expectedAudience:DATASELF_AUDIENCE,at:new Date(now).toISOString()});
+   authorityProofVerified=proofResult?.valid===true&&proofResult.payloadSha256===authorityPayloadSha256&&
+    proofResult.authorityRef===event.authority.admission_ref&&proofResult.audience===DATASELF_AUDIENCE&&
+    proofResult.independent===true&&text(proofResult.verifierPrincipalId)&&
+    text(authority.proof.keyId)&&proofResult.proofKeyId===authority.proof.keyId&&
+    proofResult.verifierPrincipalId!==authority.proof.issuerId;
+  }
   const policyResult=await policy.evaluate?.({scope,principal,authority,authenticatedClient:client,at:new Date(now).toISOString()});
   const ratification=authority?.ratification;
   const verification=ratification?.verification;
@@ -69,7 +82,7 @@ export function createDataSelfAdmissionServiceV1({decisionSigner,statusSigner,au
    ['SINGLE_OWNER','UNANIMOUS','FIXED_QUORUM'].includes(verification.thresholdMode)&&
    Number.isSafeInteger(verification.requiredApprovals)&&verification.requiredApprovals>=1&&thresholdShape;
   const admitted=principal?.active===true&&principal.clientId===client.clientId&&principal.principalId===client.principalId&&principal.actorId===scope.actor_id&&
-   authority?.active===true&&authority.authorityRef===event.authority.admission_ref&&authority.audience===DATASELF_AUDIENCE&&ratificationVerified&&
+   authority?.active===true&&authority.authorityRef===event.authority.admission_ref&&authority.audience===DATASELF_AUDIENCE&&authorityProofVerified&&ratificationVerified&&
    policyResult?.decision==='ADMITTED'&&canonicalDataSelfJson(policyResult.scope)===canonicalDataSelfJson(scope);
   const admissionRef=event.authority.admission_ref;const existing=await journal.getByAdmissionRef(admissionRef);
   if(existing){if(existing.event_sha256!==scope.event_sha256||canonicalDataSelfJson(existing.scope)!==canonicalDataSelfJson(scope))fail('OSOS_DATASELF_ADMISSION_REF_CONFLICT',409);return existing.decision;}

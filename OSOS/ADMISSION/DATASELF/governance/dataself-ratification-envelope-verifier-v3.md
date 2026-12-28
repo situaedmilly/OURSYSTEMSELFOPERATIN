@@ -1,6 +1,6 @@
 # DATASELF ratification envelope verifier v3
 
-**Status:** IMPLEMENTED CANDIDATE · INCLUDED IN 69-PASS REPOSITORY RUN · NO RATIFICATION
+**Status:** IMPLEMENTED CANDIDATE · INCLUDED IN 71-PASS REPOSITORY RUN · NO RATIFICATION
 
 `dataself-ratification-envelope-verifier-v3.mjs` validates the threshold-aware envelope without mutating constitutional state or issuing an OSOS decision.
 
@@ -43,4 +43,4 @@ The DATASELF decision service now requires its external authority registry to pr
 - a valid independent verification result containing payload, owner-record, and independent-report SHA-256 digests plus the exact eligible-owner list and threshold source;
 - a recognized source-derived threshold mode, exact required approval count, and unique approval principal set.
 
-The registry is the trust boundary for this proof object and must be independently operated and backed by the verifier/adapters described above. The service does not infer ratification from active=true alone. Missing or malformed proof results in DENIED.
+The registry is the trust boundary for this proof object and must be independently operated. The service requires a separate verifyAuthorityProof adapter that cryptographically verifies the registry signature against independently pinned trust roots, checks revocation/custody, and binds the exact payload digest; a boolean active flag or self-asserted proof result is insufficient. The service does not infer ratification from active=true alone. Missing or malformed proof results in DENIED.
