@@ -10,3 +10,13 @@ The package is not production authority. Production activation requires a valid 
 `runtime/dataself-admission-service-v1.mjs` provides the DATASELF-only decision/status service core and optional HTTPS mTLS adapter. The service accepts externally injected principal/authority registries, policy evaluator, append-only decision journal, and two signer adapters. Signers must be backed by distinct, independently custodied HSM/KMS boundaries; private keys are not loaded by this module. The HTTPS listener does not start on import and requires explicit TLS server identity, CA trust, and a client-certificate identity resolver. Decision/status recontact is restricted to the authenticated principal bound to the transition actor.
 
 The service core is not yet connected to a production registry, HSM, replicated journal, revocation checkpoint store, or deployed endpoint. Its tests use ephemeral in-memory fixtures and keys only.
+
+
+## Governance ceremony version
+
+The threshold-aware ceremony is defined by:
+
+- `governance/ratification-envelope-v3.schema.json`
+- `governance/DATASELF-OSOS-RATIFICATION-EXECUTION-PROTOCOL-v3.md`
+
+The v2 envelope/protocol are retained as historical artifacts and superseded for new ceremonies because their single-signature shape did not fully represent source-derived multi-owner thresholds. The v3 approval array represents every actual approval; the independent verifier enforces the exact threshold from the verified owner-authority record. No owner set or threshold is assumed by v3.
