@@ -129,7 +129,7 @@
           "minLength": 80
         },
         "signed_payload_profile": {
-          "const": "RFC8785-JCS-UTF8-DETACHED-v1"
+          "const": "RFC8785-JCS-EXCLUDING-SIGNATURE-AND-INDEPENDENT-VERIFICATION-v1"
         }
       }
     },
