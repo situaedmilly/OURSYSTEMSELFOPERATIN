@@ -1,0 +1,332 @@
+
+> test
+> node --test OSOS/ADMISSION/test/*.test.js OSOS/ADMISSION/test/*.test.mjs OSOS/ADMISSION/LIFECYCLE/test/*.test.mjs OSOS/ADMISSION/DATASELF/test/*.test.mjs
+
+TAP version 13
+# Subtest: issues an exact DATASELF-only decision using the dedicated signer and recontacts by admission ref
+ok 1 - issues an exact DATASELF-only decision using the dedicated signer and recontacts by admission ref
+  ---
+  duration_ms: 9.50721
+  type: 'test'
+  ...
+# Subtest: denies mismatched principal, authority, or policy scope
+ok 2 - denies mismatched principal, authority, or policy scope
+  ---
+  duration_ms: 4.12577
+  type: 'test'
+  ...
+# Subtest: requires separate decision and status signer identities
+ok 3 - requires separate decision and status signer identities
+  ---
+  duration_ms: 1.285949
+  type: 'test'
+  ...
+# Subtest: signs a separately keyed, current status record after recontact
+ok 4 - signs a separately keyed, current status record after recontact
+  ---
+  duration_ms: 2.879635
+  type: 'test'
+  ...
+# Subtest: does not create an HTTPS listener without explicit mTLS deployment custody
+ok 5 - does not create an HTTPS listener without explicit mTLS deployment custody
+  ---
+  duration_ms: 0.568512
+  type: 'test'
+  ...
+# Subtest: denies decision/status recontact to a different authenticated actor
+ok 6 - denies decision/status recontact to a different authenticated actor
+  ---
+  duration_ms: 2.910394
+  type: 'test'
+  ...
+# Subtest: accepts a complete six-stage chain with exact lineage and independent witness domain
+ok 7 - accepts a complete six-stage chain with exact lineage and independent witness domain
+  ---
+  duration_ms: 3.861217
+  type: 'test'
+  ...
+# Subtest: an ADMIT decision is not actuation, effect or witness
+ok 8 - an ADMIT decision is not actuation, effect or witness
+  ---
+  duration_ms: 1.241893
+  type: 'test'
+  ...
+# Subtest: authorization is not admission
+ok 9 - authorization is not admission
+  ---
+  duration_ms: 0.407274
+  type: 'test'
+  ...
+# Subtest: actuation receipt is not effect confirmation
+ok 10 - actuation receipt is not effect confirmation
+  ---
+  duration_ms: 0.391384
+  type: 'test'
+  ...
+# Subtest: effect confirmation is not independent witness attestation
+ok 11 - effect confirmation is not independent witness attestation
+  ---
+  duration_ms: 0.521069
+  type: 'test'
+  ...
+# Subtest: rejects a skipped authorization or admission stage
+ok 12 - rejects a skipped authorization or admission stage
+  ---
+  duration_ms: 0.396051
+  type: 'test'
+  ...
+# Subtest: rejects a mismatched parent event
+ok 13 - rejects a mismatched parent event
+  ---
+  duration_ms: 0.348422
+  type: 'test'
+  ...
+# Subtest: rejects a request or scope digest substitution
+ok 14 - rejects a request or scope digest substitution
+  ---
+  duration_ms: 0.287423
+  type: 'test'
+  ...
+# Subtest: rejects duplicate stage or event identifiers
+ok 15 - rejects duplicate stage or event identifiers
+  ---
+  duration_ms: 1.26256
+  type: 'test'
+  ...
+# Subtest: denied authorization cannot be followed by admission or actuation
+ok 16 - denied authorization cannot be followed by admission or actuation
+  ---
+  duration_ms: 1.09571
+  type: 'test'
+  ...
+# Subtest: denied admission cannot be followed by actuation
+ok 17 - denied admission cannot be followed by actuation
+  ---
+  duration_ms: 0.577605
+  type: 'test'
+  ...
+# Subtest: rejects a witness in the same control domain or with the authority key
+ok 18 - rejects a witness in the same control domain or with the authority key
+  ---
+  duration_ms: 0.30283
+  type: 'test'
+  ...
+# Subtest: rejects a witness without independent custody evidence
+ok 19 - rejects a witness without independent custody evidence
+  ---
+  duration_ms: 0.252479
+  type: 'test'
+  ...
+# Subtest: schema declares six separate stages and stage-specific required fields
+ok 20 - schema declares six separate stages and stage-specific required fields
+  ---
+  duration_ms: 0.803565
+  type: 'test'
+  ...
+# Subtest: authority failure blocks every downstream stage
+ok 21 - authority failure blocks every downstream stage
+  ---
+  duration_ms: 0.273182
+  type: 'test'
+  ...
+# Subtest: admission cannot change the authorized operation or target scope
+ok 22 - admission cannot change the authorized operation or target scope
+  ---
+  duration_ms: 0.236646
+  type: 'test'
+  ...
+# Subtest: actuation result must match its explicit execution status
+ok 23 - actuation result must match its explicit execution status
+  ---
+  duration_ms: 0.21735
+  type: 'test'
+  ...
+# Subtest: effect result must match its independent readback status
+ok 24 - effect result must match its independent readback status
+  ---
+  duration_ms: 0.206887
+  type: 'test'
+  ...
+# Subtest: witness stage is present only for an attestation, never inferred from an unwitnessed marker
+ok 25 - witness stage is present only for an attestation, never inferred from an unwitnessed marker
+  ---
+  duration_ms: 0.200072
+  type: 'test'
+  ...
+# Subtest: admission preserves authenticated principal and client identity
+ok 26 - admission preserves authenticated principal and client identity
+  ---
+  duration_ms: 0.206146
+  type: 'test'
+  ...
+# Subtest: admission decision issuer key must match the verified authority key
+ok 27 - admission decision issuer key must match the verified authority key
+  ---
+  duration_ms: 0.215887
+  type: 'test'
+  ...
+# Subtest: actuation binds the exact admitted decision digest
+ok 28 - actuation binds the exact admitted decision digest
+  ---
+  duration_ms: 0.25372
+  type: 'test'
+  ...
+# Subtest: effect binds the exact actuation receipt digest
+ok 29 - effect binds the exact actuation receipt digest
+  ---
+  duration_ms: 0.215386
+  type: 'test'
+  ...
+# Subtest: witness binds the exact effect readback digest
+ok 30 - witness binds the exact effect readback digest
+  ---
+  duration_ms: 0.24183
+  type: 'test'
+  ...
+# Subtest: rejects a stage chronology that moves backwards in time
+ok 31 - rejects a stage chronology that moves backwards in time
+  ---
+  duration_ms: 0.232257
+  type: 'test'
+  ...
+# Subtest: witness domain must also be separate from the effect reader domain
+ok 32 - witness domain must also be separate from the effect reader domain
+  ---
+  duration_ms: 0.204313
+  type: 'test'
+  ...
+# Subtest: admission requires durable replay/JTI consumption before actuation
+ok 33 - admission requires durable replay/JTI consumption before actuation
+  ---
+  duration_ms: 0.230034
+  type: 'test'
+  ...
+# Subtest: failed actuation cannot be followed by effect or witness
+ok 34 - failed actuation cannot be followed by effect or witness
+  ---
+  duration_ms: 0.215442
+  type: 'test'
+  ...
+# Subtest: unconfirmed effect cannot be followed by witness
+ok 35 - unconfirmed effect cannot be followed by witness
+  ---
+  duration_ms: 0.226646
+  type: 'test'
+  ...
+# Subtest: authority audience must be the exact OURSELFd consumer
+ok 36 - authority audience must be the exact OURSELFd consumer
+  ---
+  duration_ms: 0.213053
+  type: 'test'
+  ...
+# Subtest: issues a signed, exact-scope ADMIT only for an enrolled principal/client and active policy
+ok 37 - issues a signed, exact-scope ADMIT only for an enrolled principal/client and active policy
+  ---
+  duration_ms: 7.954653
+  type: 'test'
+  ...
+# Subtest: issues signed DENY for an unknown principal
+ok 38 - issues signed DENY for an unknown principal
+  ---
+  duration_ms: 2.56436
+  type: 'test'
+  ...
+# Subtest: denies stale, revoked, or unverified revocation status
+ok 39 - denies stale, revoked, or unverified revocation status
+  ---
+  duration_ms: 8.95092
+  type: 'test'
+  ...
+# Subtest: rejects a mismatched client, audience, or malformed request
+ok 40 - rejects a mismatched client, audience, or malformed request
+  ---
+  duration_ms: 3.295149
+  type: 'test'
+  ...
+# Subtest: fails closed when the journal cannot confirm append
+ok 41 - fails closed when the journal cannot confirm append
+  ---
+  duration_ms: 2.470751
+  type: 'test'
+  ...
+# Subtest: recontacts the same decision for exact idempotent retry and rejects conflicting reuse
+ok 42 - recontacts the same decision for exact idempotent retry and rejects conflicting reuse
+  ---
+  duration_ms: 2.940801
+  type: 'test'
+  ...
+# Subtest: requires explicit test mode and refuses an untrusted issuer
+ok 43 - requires explicit test mode and refuses an untrusted issuer
+  ---
+  duration_ms: 1.109284
+  type: 'test'
+  ...
+# Subtest: independent verifier rejects modified signatures and request-scope substitution
+ok 44 - independent verifier rejects modified signatures and request-scope substitution
+  ---
+  duration_ms: 1.603316
+  type: 'test'
+  ...
+# Subtest: verifier rejects an expired decision
+ok 45 - verifier rejects an expired decision
+  ---
+  duration_ms: 2.003682
+  type: 'test'
+  ...
+# Subtest: request and signed decision objects conform to the checked-in schema key sets
+ok 46 - request and signed decision objects conform to the checked-in schema key sets
+  ---
+  duration_ms: 21.726594
+  type: 'test'
+  ...
+# Subtest: admission service recontacts the same signed decision from the fsync file journal after reopen
+ok 47 - admission service recontacts the same signed decision from the fsync file journal after reopen
+  ---
+  duration_ms: 5.714585
+  type: 'test'
+  ...
+# Subtest: file journal fsyncs and recontacts a decision after journal reopen
+ok 48 - file journal fsyncs and recontacts a decision after journal reopen
+  ---
+  duration_ms: 5.823843
+  type: 'test'
+  ...
+# Subtest: file journal survives child-process SIGKILL after fsync and recontacts exact decision
+ok 49 - file journal survives child-process SIGKILL after fsync and recontacts exact decision
+  ---
+  duration_ms: 43.85546
+  type: 'test'
+  ...
+# Subtest: file journal rejects conflicting idempotency and duplicate JTI
+ok 50 - file journal rejects conflicting idempotency and duplicate JTI
+  ---
+  duration_ms: 3.291797
+  type: 'test'
+  ...
+# Subtest: file journal detects tampered record bytes on reopen
+ok 51 - file journal detects tampered record bytes on reopen
+  ---
+  duration_ms: 1.951701
+  type: 'test'
+  ...
+# Subtest: file journal rejects an incomplete trailing record
+ok 52 - file journal rejects an incomplete trailing record
+  ---
+  duration_ms: 2.343104
+  type: 'test'
+  ...
+# Subtest: file journal creates a private 0600 append-only file
+ok 53 - file journal creates a private 0600 append-only file
+  ---
+  duration_ms: 0.93749
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280.236816

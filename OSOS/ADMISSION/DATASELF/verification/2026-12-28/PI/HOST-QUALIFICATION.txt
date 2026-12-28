@@ -1,0 +1,8 @@
+host=ourselfpimac
+platform=Debian Linux ARM64
+node=v22.24.0
+# tests 53
+# pass 53
+# fail 0
+# skipped 0
+result=PASS
