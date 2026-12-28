@@ -1,6 +1,6 @@
 # DATASELF OSOS ratification execution protocol v2
 
-**State:** EXECUTABLE CEREMONY SPECIFICATION · NOT A RATIFICATION  
+**State:** HISTORICAL / SUPERSEDED BY v3 · NOT A RATIFICATION  
 **Audience:** `ourself.dataself.canonical-writer`  
 **Authority boundary:** Only a ratifier whose identity, owner status, decision rights, and authenticator are independently verified under the controlling OSOS constitution may sign.
 
