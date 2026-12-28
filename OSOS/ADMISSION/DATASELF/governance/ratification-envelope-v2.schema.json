@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ourself.invalid/schemas/osos-dataself-ratification-envelope-v2.schema.json",
+  "title": "OSOS DATASELF Audience Ratification Envelope v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "record_version",
+    "instrument_id",
+    "audience",
+    "policy_id",
+    "policy_version",
+    "instrument_sha256",
+    "policy_sha256",
+    "constitutional_authority",
+    "owner_authority_record",
+    "ratifier",
+    "signature",
+    "effective_at",
+    "review_at",
+    "independent_verification"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "OSOS_DATASELF_AUDIENCE_RATIFICATION"
+    },
+    "record_version": {
+      "const": "2.0.0"
+    },
+    "instrument_id": {
+      "const": "OSOS-DATASELF-ADMISSION-001"
+    },
+    "audience": {
+      "const": "ourself.dataself.canonical-writer"
+    },
+    "policy_id": {
+      "const": "OSOS-DATASELF-CANONICAL-WRITER-POLICY"
+    },
+    "policy_version": {
+      "const": "dself-policy-v1"
+    },
+    "instrument_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "constitutional_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument_id",
+        "reference",
+        "sha256",
+        "scope",
+        "effective_at",
+        "adoption_record_ref",
+        "adoption_record_sha256"
+      ],
+      "properties": {
+        "instrument_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "adoption_record_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adoption_record_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "owner_authority_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "reference",
+        "sha256",
+        "state",
+        "eligible_owner_ids",
+        "required_approvals",
+        "threshold_source_ref",
+        "verified_report_ref"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "state": {
+          "const": "VERIFIED"
+        },
+        "eligible_owner_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required_approvals": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "threshold_source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_report_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ratifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "identity_verification_ref",
+        "authority_verification_ref",
+        "key_id",
+        "key_fingerprint"
+      ],
+      "properties": {
+        "principal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_verification_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_verification_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "encoding",
+        "value",
+        "signed_payload_profile"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "encoding": {
+          "const": "base64"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 80
+        },
+        "signed_payload_profile": {
+          "const": "RFC8785-JCS-EXCLUDING-SIGNATURE-AND-INDEPENDENT-VERIFICATION-v2"
+        }
+      }
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revocation_mechanism_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appointment_receipts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "independent_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verifier_principal_id",
+        "verification_report_ref",
+        "verified_at",
+        "signature_ref"
+      ],
+      "properties": {
+        "verifier_principal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_report_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "signature_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
