@@ -40,7 +40,18 @@ The constitutional amendment package must bind:
 
 The founder's approval threshold is asserted as founder-held authority. No additional board, member, or external quorum is invented by this record. Any pre-existing constitutional requirement that is actually controlling must be read from the predecessor constitution before finalizing the successor.
 
-## 5. State
+## 5. Successor amendment work product
+
+A successor amendment draft has been prepared at:
+
+`CONSTITUTION/FOUNDERSELF-OSOS-CONSTITUTIONAL-SUCCESSOR-AMENDMENT-DRAFT-v0.1.md`
+
+Draft commit: `b6c18108c06ce6b1ee1a73b1826d5835d8046d45`  
+Draft blob: `85ca72eb1d0cee0f8b9bc1b7c61998e72aad0e67`
+
+The draft remains **NOT SIGNED / NOT EFFECTIVE**. The controlling predecessor `OURSELF-OS-2051` has not yet been located in the searched repository and Library sources. No predecessor digest has been inferred.
+
+## 6. State
 
 - Founder/owner capacity: **ASSERTED BY FOUNDER**
 - Decision and amendment rights: **ASSERTED BY FOUNDER**
@@ -53,6 +64,6 @@ The founder's approval threshold is asserted as founder-held authority. No addit
 - DATASELF formal ratification: **NOT YET VERIFIED**
 - DATASELF production admission: **CLOSED / DEFAULT DENY**
 
-## 6. Operating rule
+## 7. Operating rule
 
 Proceed on the founder's explicit assertion for purposes of drafting and advancing the constitutional amendment and ratification workflow. Do not repeatedly ask the founder to restate their identity or decision rights. Preserve fail-closed status for any transition that requires cryptographic verification, independent review, custody evidence, or live OSOS authority-service evidence not yet present.
