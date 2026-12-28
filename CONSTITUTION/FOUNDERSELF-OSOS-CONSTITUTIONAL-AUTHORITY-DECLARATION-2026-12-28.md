@@ -9,7 +9,7 @@
 
 For the OURSELF / OSOS constitutional domain, the founder expressly asserts that they are FOUNDERSELF and hold the founder/owner capacity, constitutional decision rights, approval-threshold authority, and amendment rights. This includes the authority to originate, approve, and ratify constitutional amendments and OSOS governance instruments within the founder's declared jurisdiction.
 
-This declaration supersedes any interpretation that the founder has not asserted those capacities. It is the founder's explicit assertion of the applicable owner identity and decision rights for the present constitutional workstream.
+This declaration supersedes any interpretation that the founder has not made those assertions. It does not supersede the controlling OURSELF-OS-2051 constitution or independently establish the owner set, decision rights, approval threshold, or authenticator binding required by Articles II.3 and III.
 
 ## 2. Exercise in the DATASELF matter
 
@@ -38,26 +38,27 @@ The constitutional amendment package must bind:
 5. The custody location and retention/continuity evidence for the signed amendment and review.
 6. The revocation, supersession, and future amendment rules.
 
-The founder's approval threshold is asserted as founder-held authority. No additional board, member, or external quorum is invented by this record. Any pre-existing constitutional requirement that is actually controlling must be read from the predecessor constitution before finalizing the successor.
+The founder asserts threshold and amendment rights. Their constitutional exercise must follow the verified owner set and approval threshold required by the controlling predecessor. This record does not assume a sole-owner threshold or exclude any other owner identified by the applicable ownership evidence.
 
 ## 5. Successor amendment work product
 
-A successor amendment draft has been prepared at:
+A successor amendment draft v0.1 was superseded by the more complete v0.2 draft:
 
-`CONSTITUTION/FOUNDERSELF-OSOS-CONSTITUTIONAL-SUCCESSOR-AMENDMENT-DRAFT-v0.1.md`
+`CONSTITUTION/FOUNDERSELF-OSOS-CONSTITUTIONAL-SUCCESSOR-AMENDMENT-DRAFT-v0.2.md`
 
-Draft commit: `b6c18108c06ce6b1ee1a73b1826d5835d8046d45`  
-Draft blob: `85ca72eb1d0cee0f8b9bc1b7c61998e72aad0e67`
+v0.2 commit: `9d2aef8780095ccc5bb802f919aa5f7c4888b094`  
+v0.2 blob: `beec57d07e14205ef78b254cd9f58f549da7f55f`
 
-The draft remains **NOT SIGNED / NOT EFFECTIVE**. The controlling predecessor `OURSELF-OS-2051` has not yet been located in the searched repository and Library sources. No predecessor digest has been inferred.
+The predecessor `OURSELF-OS-2051` has now been recovered and hashed. The v0.2 draft remains **NOT SIGNED / NOT EFFECTIVE** because the Article III owner set, decision rights, approval threshold, and authenticator binding are not yet verified.
 
 ## 6. State
 
 - Founder/owner capacity: **ASSERTED BY FOUNDER**
 - Decision and amendment rights: **ASSERTED BY FOUNDER**
 - DATASELF ratification intent: **CONFIRMED**
-- Controlling predecessor constitution and exact digest: **TO BE LOCATED / VERIFIED**
-- Successor amendment: **DRAFT v0.1 PREPARED; PREDECESSOR RECONCILIATION REQUIRED**
+- Controlling predecessor constitution and exact digest: **LOCATED / HASHED; ADOPTION EVIDENCE NOT VERIFIED**
+- Owner set, decision rights, and approval threshold: **NOT ESTABLISHED**
+- Successor amendment: **DRAFT v0.2 PREPARED; OWNER-AUTHORITY RECORD REQUIRED**
 - Founder cryptographic approval/signature: **NOT YET PROVIDED**
 - Independent review and custody receipts: **NOT YET PROVIDED**
 - Formal constitutional amendment state: **PENDING EVIDENCE**
