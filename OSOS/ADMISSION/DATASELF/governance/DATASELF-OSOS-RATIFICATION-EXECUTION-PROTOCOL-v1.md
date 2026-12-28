@@ -16,29 +16,32 @@ An independent ceremony operator computes SHA-256 over the exact UTF-8 file byte
 ## 2. Ratifier qualification
 
 Before signing, an independent verifier must establish:
-1. The ratifier's natural-person or institution identity through an authoritative identity source.
+1. The ratifier's identity through an authoritative identity source.
 2. The constitutional instrument that grants OSOS ratification authority.
 3. That the authority is current, unrevoked, and covers this audience and policy.
 4. That the signing key is controlled by the ratifying authority and is not generated, exported, or operated by the DATASELF writer, this repository, the service operator, or an AI agent.
 
 Identity and authority references are evidence pointers, not substitutes for the verifier's underlying evidence and conclusion.
 
-## 3. Signed payload
+## 3. Signed payload and non-circular verification
 
-Construct a JSON object containing every ratification-envelope field except `signature`. Canonicalize using RFC 8785 JSON Canonicalization Scheme, encode as UTF-8, and sign those exact bytes with the ratifier's independently controlled Ed25519 key. The detached signature is base64 encoded. The signed payload binds both content digests, audience, policy version, constitutional authority reference, ratifier principal and key identity, effective time, review time, and independent-verification record.
+The envelope has two phases so the ratifier's signature does not depend on a verification report that can only be created after that signature:
 
-No alternate serialization, omitted field, field reordering outside canonicalization, or detached digest substitution is accepted.
+1. **Ratifier payload:** Construct the envelope object with all ratification fields except both `signature` and `independent_verification`. Canonicalize that object using RFC 8785 JSON Canonicalization Scheme, encode as UTF-8, and sign those exact bytes with the ratifier's independently controlled Ed25519 key. Store the detached base64 signature in `signature`.
+2. **Independent verification attestation:** After validating the ratifier signature and the authority evidence, the independent verifier creates a separately signed report. The report binds the SHA-256 of the exact canonical ratifier-payload bytes, the ratifier signature, both source-file digests, the authority evidence references, and the verification conclusion. Its reference, verifier identity, timestamp and signature reference are then placed in `independent_verification`.
+
+The signed-payload profile is exactly `RFC8785-JCS-EXCLUDING-SIGNATURE-AND-INDEPENDENT-VERIFICATION-v1`. No other field may be excluded. The independent-verification report must not claim to sign a digest that includes itself.
 
 ## 4. Verification order
 
 The independent verifier must:
 1. Validate the envelope against `ratification-envelope.schema.json`.
 2. Recompute both content SHA-256 digests from the exact instrument and policy bytes.
-3. Resolve and validate the constitutional authority reference independently.
-4. Resolve the ratifier identity and signing-key fingerprint through the authority's trust path.
-5. Reconstruct the RFC 8785 payload by excluding only `signature`; verify Ed25519.
-6. Verify effective/review times, revocation mechanism and that the ratifier's authority was valid at signing and remains valid now.
-7. Produce a separately signed verification report referencing the envelope digest and both source digests.
+3. Reconstruct the ratifier payload by excluding exactly `signature` and `independent_verification`; canonicalize with RFC 8785 and verify Ed25519.
+4. Resolve and validate the constitutional authority reference independently, including scope, validity and revocation.
+5. Resolve the ratifier identity and signing-key fingerprint through the authority's trust path.
+6. Verify effective/review times and that the ratifier's authority was valid at signing and remains valid now.
+7. Produce a separately signed report binding the canonical ratifier-payload digest, ratifier signature and both source digests. Add the report reference and verifier attestation to `independent_verification`.
 
 Any missing, stale, conflicting, unverifiable or revoked fact yields **NOT RATIFIED**.
 
