@@ -11,7 +11,7 @@ const canonicalizeJcs = value => Buffer.from(stable(value));
 function fixture(mode='UNANIMOUS') {
   const pairs = ['owner-a','owner-b'].map(() => crypto.generateKeyPairSync('ed25519'));
   const owners = ['owner-a','owner-b'].map((id,i)=>({
-    principal_id:id,decision_rights:['audience_policy_ratification'],
+    principal_id:id,identity_evidence_refs:['identity-'+id],decision_rights:['audience_policy_ratification'],
     authenticator:{key_id:'key-'+id,public_key_fingerprint_sha256:(i?'b':'a').repeat(64),custody_ref:'custody-'+id}
   }));
   const eligible = owners.map(o=>o.principal_id);
@@ -60,8 +60,7 @@ function fixture(mode='UNANIMOUS') {
   const signedPayload=structuredClone(envelope);delete signedPayload.approvals;delete signedPayload.independent_verification;
   const signedBytes=canonicalizeJcs(signedPayload);
   envelope.approvals=owners.map((owner,i)=>({...envelope.approvals[i],value:crypto.sign(null,signedBytes,pairs[i].privateKey).toString('base64')}));
-  deps.record=record;
-  return {envelope,deps};
+  return {envelope,deps,record};
 }
 
 test('accepts a complete unanimous owner approval set without mutating state',async()=>{
@@ -77,7 +76,7 @@ test('rejects duplicate signer identities',async()=>{
  await assert.rejects(()=>verifyDataSelfRatificationEnvelopeV3(envelope,deps),/OSOS_DATASELF_APPROVAL_DUPLICATE_OR_EMPTY/);
 });
 test('rejects a signer without DATASELF ratification rights',async()=>{
- const {envelope,deps}=fixture();deps.resolveVerifiedOwnerRecord=async()=>({verified:true,record:{...deps.record,owners:deps.record.owners.map(o=>({...o,decision_rights:[]}))},recordSha256:'5'.repeat(64)});
+ const {envelope,deps,record}=fixture();deps.resolveVerifiedOwnerRecord=async()=>({verified:true,record:{...record,owners:record.owners.map(o=>({...o,decision_rights:[]}))},recordSha256:'5'.repeat(64)});
  await assert.rejects(()=>verifyDataSelfRatificationEnvelopeV3(envelope,deps),/OSOS_DATASELF_APPROVAL_RIGHT_OR_KEY_BINDING_INVALID/);
 });
 test('rejects unavailable trust custody even with valid owner signatures',async()=>{
