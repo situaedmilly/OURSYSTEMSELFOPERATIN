@@ -109,3 +109,37 @@ The verifier enforces owner-ID uniqueness, eligible-owner membership, threshold 
 The verifier deliberately injects the Draft 2020-12 schema validator, RFC 8785 canonicalizer, owner-key resolver, source-evidence verifier, and independent-report verifier. This keeps trust and evidence resolution outside the repository code and avoids pretending a test helper is a production JCS implementation.
 
 The new test file is covered by the existing `npm test` glob. Files were fetched back from the target branch; both owner-record and ratification-envelope schema files parse as JSON. **The Node test suite has not been executed in this increment**, and no runtime test pass is claimed. This verifier is an engineering candidate only; it does not change the owner-authority or DATASELF admission state.
+
+
+## 10. Owner evidence intake and threshold-aware ratification v3
+
+### Owner record intake
+
+Added `CONSTITUTION/OSOS-OWNER-AUTHORITY-RECORD-INTAKE-2026-12-28.md`. The bounded repository/Library search surfaced the recovered predecessor constitution, FOUNDERSELF first-party declaration, candidate governance artifacts, and historical OURSELFD/AETHERNET signer-recovery material. It did not surface an executed OSOS ownership instrument, complete owner register, signed decision-rights schedule, threshold source, or independent OSOS identity-to-key custody report sufficient to establish the owner record.
+
+The intake explicitly classifies FOUNDERSELF as a declared claim whose identity/ownership/rights remain unverified. Historical OURSELFD authority material is a separate authority domain and is excluded from OSOS owner authenticator binding. No sole-owner threshold is inferred. No VERIFIED owner record is issued.
+
+### DATASELF ratification v3
+
+Added:
+- `governance/ratification-envelope-v3.schema.json`
+- `governance/DATASELF-OSOS-RATIFICATION-EXECUTION-PROTOCOL-v3.md`
+- `governance/dataself-ratification-envelope-verifier-v3.mjs`
+- `governance/dataself-ratification-envelope-verifier-v3.md`
+- `test/dataself-ratification-envelope-verifier-v3.test.mjs`
+
+V3 replaces the v2 single-signature envelope with a threshold-aware approval array. It requires every submitted approval to bind an eligible owner, exact DATASELF ratification right, identity and authority evidence, owner-bound key ID/fingerprint, and Ed25519 signature over one shared JCS payload. It enforces SINGLE_OWNER, UNANIMOUS, and FIXED_QUORUM against the verified owner record and requires independent custody/trust/revocation and report checks. V2 is marked deprecated/superseded; README points to v3.
+
+The v3 verifier is an injected-adapter candidate and performs no state mutation or OSOS decision. The schema file was created from the v2 schema with the single-signature field replaced by approvals; JSON parse validation and full Draft 2020-12 validation are still pending. The Node test suite has not been executed. No runtime test pass is claimed.
+
+### Current establishment result
+
+- Complete eligible owner set: UNKNOWN / NOT ESTABLISHED.
+- FOUNDERSELF: first-party declaration only; not independently authenticated as owner.
+- Owner decision rights: NOT ESTABLISHED.
+- OSOS owner-specific authenticators and custody: NOT ESTABLISHED.
+- Governing approval threshold: UNKNOWN; no quorum inferred.
+- Constitutional successor: DRAFT / NOT SIGNED / NOT EFFECTIVE.
+- DATASELF ratification: NOT RATIFIED.
+- Production authority chain: NOT DEPLOYED / NOT VERIFIED.
+- DATASELF production admission: **CLOSED / DEFAULT DENY**.
