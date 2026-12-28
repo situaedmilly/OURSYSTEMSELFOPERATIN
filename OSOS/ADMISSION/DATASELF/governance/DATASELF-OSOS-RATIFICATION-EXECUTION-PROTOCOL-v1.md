@@ -1,8 +1,12 @@
-# DATASELF OSOS ratification execution protocol v1
+# DATASELF OSOS ratification execution protocol v1 — historical
 
-**State:** EXECUTABLE CEREMONY SPECIFICATION · NOT A RATIFICATION  
+**State:** HISTORICAL · SUPERSEDED FOR NEW CEREMONIES BY v2 · NOT A RATIFICATION  
 **Audience:** `ourself.dataself.canonical-writer`  
 **Authority boundary:** Only the independently verified OSOS constitutional ratifier can create the ratification signature.
+
+## 0. Supersession notice
+
+This v1 protocol is retained as historical design provenance. Do not use it for a new ratification ceremony. Use `ratification-envelope-v2.schema.json` and `DATASELF-OSOS-RATIFICATION-EXECUTION-PROTOCOL-v2.md`, which bind the effective constitution and verified owner-authority record into the signed subject set.
 
 ## 1. Immutable subject set
 
