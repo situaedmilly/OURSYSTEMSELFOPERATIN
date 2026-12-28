@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ourself:osos:dataself-ratification-record:1",
+  "title": "OSOS DATASELF audience ratification record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "instrument_id", "instrument_sha256", "audience", "policy_version", "constitutional_authority_ref", "ratifier_id", "ratifier_key_id", "signed_at", "effective_at", "expires_at", "signature"],
+  "properties": {
+    "schema": { "const": "ourself.osos-dataself-ratification.v1" },
+    "instrument_id": { "const": "OSOS-DATASELF-ADMISSION-001" },
+    "instrument_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "audience": { "const": "ourself.dataself.canonical-writer" },
+    "policy_version": { "const": "dself-policy-v1" },
+    "constitutional_authority_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "ratifier_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "ratifier_key_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "signed_at": { "type": "string", "format": "date-time" },
+    "effective_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "signature": { "type": "string", "minLength": 1 }
+  },
+  "description": "This schema validates shape only. The ratifier's constitutional authority and signature must be verified independently using an existing OSOS root and out-of-band authority evidence."
+}

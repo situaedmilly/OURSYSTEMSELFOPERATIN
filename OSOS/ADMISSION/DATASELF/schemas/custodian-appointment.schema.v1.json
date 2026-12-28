@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ourself:osos:dataself-custodian-appointment:1",
+  "title": "OSOS DATASELF independent role appointment and acceptance v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "appointment_id", "role", "person_id", "identity_proof_ref", "appointing_authority_ref", "accepted", "accepted_at", "control_domain_id", "separation_attestation_ref", "valid_from", "valid_until", "signature"],
+  "properties": {
+    "schema": { "const": "ourself.osos-dataself-custodian-appointment.v1" },
+    "appointment_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "role": { "enum": ["OSOS_ADMINISTRATOR", "DECISION_KEY_CUSTODIAN", "STATUS_KEY_CUSTODIAN", "TRUST_ROOT_CUSTODIAN", "WITNESS_KEY_CUSTODIAN", "INDEPENDENT_VERIFIER"] },
+    "person_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "identity_proof_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "appointing_authority_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "accepted": { "const": true },
+    "accepted_at": { "type": "string", "format": "date-time" },
+    "control_domain_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "separation_attestation_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "valid_from": { "type": "string", "format": "date-time" },
+    "valid_until": { "type": "string", "format": "date-time" },
+    "signature": { "type": "string", "minLength": 1 }
+  },
+  "description": "Appointment and acceptance shape only; independent identity, appointing authority, signatures, and separation must be externally verified. One person or control domain may not fill conflicting custody roles."
+}

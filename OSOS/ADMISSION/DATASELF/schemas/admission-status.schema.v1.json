@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ourself:osos:dataself-admission-status:1",
+  "title": "OSOS DATASELF canonical-writer current admission status v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "admission_decision_id", "audience", "status", "revoked", "revocation_sequence", "issuer_id", "key_id", "checked_at", "valid_until", "signature"],
+  "properties": {
+    "schema": { "const": "ourself.osos-dataself-admission-status.v1" },
+    "admission_decision_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "audience": { "const": "ourself.dataself.canonical-writer" },
+    "status": { "enum": ["ACTIVE", "SUSPENDED", "REVOKED", "EXPIRED"] },
+    "revoked": { "type": "boolean" },
+    "revocation_sequence": { "type": "integer", "minimum": 0 },
+    "issuer_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "key_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "checked_at": { "type": "string", "format": "date-time" },
+    "valid_until": { "type": "string", "format": "date-time" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$" }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ourself:osos:dataself-admission-decision:1",
+  "title": "OSOS DATASELF canonical-writer admission decision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "admission_ref", "admission_decision_id", "audience", "decision", "policy_version", "issuer_id", "key_id", "issued_at", "expires_at", "scope", "signature"],
+  "properties": {
+    "schema": { "const": "ourself.osos-dataself-admission-decision.v1" },
+    "admission_ref": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "admission_decision_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "audience": { "const": "ourself.dataself.canonical-writer" },
+    "decision": { "enum": ["ADMITTED", "DENIED"] },
+    "policy_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "issuer_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "key_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "scope": { "$ref": "#/$defs/scope" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$" }
+  },
+  "$defs": {
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["event_sha256", "transition_id", "reality_id", "instance_id", "object_id", "capability", "actor_id", "storage_adapter", "operation", "expected_sequence", "predecessor_sha256"],
+      "properties": {
+        "event_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "transition_id": { "type": "string", "minLength": 1 },
+        "reality_id": { "type": "string", "minLength": 1 },
+        "instance_id": { "type": "string", "minLength": 1 },
+        "object_id": { "type": "string", "minLength": 1 },
+        "capability": { "type": "string", "minLength": 1 },
+        "actor_id": { "type": "string", "minLength": 1 },
+        "storage_adapter": { "type": "string", "minLength": 1 },
+        "operation": { "enum": ["CREATE", "UPDATE"] },
+        "expected_sequence": { "type": "integer", "minimum": 0 },
+        "predecessor_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}
