@@ -190,5 +190,7 @@
         }
       }
     }
-  ]
+  ],
+  "deprecated": true,
+  "description": "Historical v1 envelope schema. Superseded for all new DATASELF ratification ceremonies by ratification-envelope-v2.schema.json."
 }
