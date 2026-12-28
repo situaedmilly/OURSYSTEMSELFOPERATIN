@@ -1,0 +1,96 @@
+# DATASELF OSOS admission — execution state
+
+**Snapshot:** 2026-12-28  
+**Branch:** `founder/osos-dataself-admission-v1`  
+**State:** ENGINEERING CANDIDATE ADVANCED · CONSTITUTIONAL OWNER BINDING UNVERIFIED · PRODUCTION CLOSED
+
+## 1. Predecessor recovery
+
+The canonical predecessor source identified by the local OSOS doctrine root README has been recovered:
+
+- Instrument: `OURSELF-OS-2051`
+- Source: `/Users/millysituated/Desktop/OURSELF-ECOSYSTEM/OURSELF-OS/CONSTITUTION/OURSELF-OS-2051.md`
+- SHA-256: `5c665056dfa46a9e39ea9566f5aecf1bb32b991346a556adeadec93ad2c9e457`
+- Constitution file commit: `05c9c7c0a832a06cf9d81bdb0624e922712b1338`
+- Source repo HEAD at observation: `cd02e3adbf00683024241977677746687e375967`
+- No remote or tags were configured in the local doctrine root.
+
+Controlling requirements: Article II.3 and Article III require documented ownership, a complete owner set, explicit decision rights, authenticator binding, and key-management procedures. Article VII requires exact amendment text, rationale, affected-contract and implementation inventory, compatibility impact, approving owners, and verification evidence.
+
+The source file was not modified.
+
+## 2. Founder declaration and successor draft
+
+- FOUNDERSELF declaration remains a first-party declaration of claimed founder/owner identity and rights. It is not cryptographic authentication or proof of the owner set.
+- Successor draft v0.2 binds the recovered predecessor digest and explicitly defers to the verified owner set and threshold. It is not signed or effective.
+- No sole-owner threshold is assumed.
+- The v0.1 successor draft is retained as historical draft lineage; v0.2 is the current working draft.
+
+## 3. Owner-authority record artifacts
+
+- `CONSTITUTION/OSOS-OWNER-AUTHORITY-RECORD-v1.schema.json`
+- `CONSTITUTION/OSOS-OWNER-AUTHORITY-RECORD-PROTOCOL-v1.md`
+
+The schema and protocol require owner identity evidence, exact decision rights, identity-to-key binding, a cited threshold source, key custody/rotation/revocation/recovery, signatures, and independent verification. The verifier must enforce cross-field owner/signature/threshold consistency.
+
+No owner-authority record has been created or verified.
+
+## 4. DATASELF ratification artifacts
+
+Current ceremony:
+- `OSOS/ADMISSION/DATASELF/governance/ratification-envelope-v2.schema.json`
+- `OSOS/ADMISSION/DATASELF/governance/DATASELF-OSOS-RATIFICATION-EXECUTION-PROTOCOL-v2.md`
+
+Version 2 binds:
+- exact DATASELF instrument and policy bytes;
+- effective OSOS constitution and adoption record;
+- verified OSOS owner-authority record and threshold;
+- ratifier identity, decision right, authenticator, and signature;
+- independent verification report and custody evidence.
+
+The v1 envelope schema and v1 protocol are retained but marked historical/superseded for new ceremonies. The DATASELF audience instrument now references v2.
+
+## 5. Six-workstream gate matrix
+
+| Workstream | Engineering state | Institutional / production state |
+|---|---|---|
+| 1. Ratify DATASELF audience and policy | Audience, policy, v2 envelope and ceremony protocol prepared | NOT RATIFIED; owner record and signatures absent |
+| 2. Authoritative OSOS decision service and authenticated transport | Dedicated service core and optional mTLS adapter implemented in candidate repo | NOT DEPLOYED as production OSOS service; no live endpoint |
+| 3. Independent decision/status signing keys | Separate signer interfaces implemented | No production decision/status keys or independent custodian ceremony |
+| 4. Trust roots and revocation custody | SPKI pinning and monotonic checkpoint interfaces implemented in DATASELF writer | No production trust-root pins or independently operated revocation checkpoint |
+| 5. Independent administrator and witness-key custody | Appointment/role schemas and separation requirements prepared | No verified appointments, acceptance receipts, or independent custody evidence |
+| 6. Real OSOS decisions and current status | Local ephemeral integration fixtures exist | No live OSOS decision or current-status record verified |
+
+## 6. Historical engineering qualification
+
+Previously recorded qualification, before the v2 governance-artifact changes:
+
+- DATASELF writer/verifier/resolver: 103 tests × 5 runs × 2 hosts = 1,030 passing executions.
+- OSOS DATASELF service package: 53 tests on Mac and 53 on SELFPI = 106 passing executions.
+- Combined historical total: 1,136 passing executions, zero failures, zero skips.
+- These results qualify the tested candidate code and synthetic fixtures only. They do not prove owner authority, production key custody, production deployment, live OSOS decisions, or admission.
+
+The v2 JSON Schema file was parsed as JSON and fetched back from the repository. A full JSON Schema validator run for v2 has not yet been completed.
+
+## 7. Current hard boundary
+
+- Constitutional owner set: UNVERIFIED.
+- Decision rights / threshold: UNVERIFIED.
+- Founder authenticator binding: UNVERIFIED.
+- Independent custodian: NOT IDENTIFIED in the existing bounded custody record.
+- Production OSOS endpoint: NOT DEPLOYED.
+- Real OSOS decision/status: NOT VERIFIED.
+- DATASELF formal ratification: NOT ESTABLISHED.
+- DATASELF production admission: **CLOSED / DEFAULT DENY**.
+
+## 8. Next executable sequence
+
+1. Obtain and independently verify the OSOS ownership instrument(s) that establish the complete owner set and decision rights.
+2. Bind each eligible owner to an independently controlled authenticator and document key custody.
+3. Verify the approval threshold from its source instrument; do not infer one.
+4. Finalize and sign the successor amendment under Article VII, if the owner record and threshold require it.
+5. Complete independent trust-root, decision/status-key, administrator, and witness custody.
+6. Deploy the authoritative OSOS service in its separately controlled domain.
+7. Issue a real DATASELF-specific decision and current-status record; verify it from the writer boundary.
+
+No repository mutation, test pass, founder declaration, or local service health result changes the constitutional or production state by itself.
