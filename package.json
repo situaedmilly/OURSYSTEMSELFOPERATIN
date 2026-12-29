@@ -6,6 +6,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test OSOS/ADMISSION/test/*.test.js OSOS/ADMISSION/test/*.test.mjs OSOS/ADMISSION/LIFECYCLE/test/*.test.mjs OSOS/ADMISSION/DATASELF/test/*.test.mjs"
+    "test": "node --test OSOS/ADMISSION/test/*.test.js OSOS/ADMISSION/test/*.test.mjs OSOS/ADMISSION/LIFECYCLE/test/*.test.mjs OSOS/ADMISSION/DATASELF/test/*.test.mjs OSOS/OWNERSHIP-REALITY/test/*.test.mjs"
   }
 }
