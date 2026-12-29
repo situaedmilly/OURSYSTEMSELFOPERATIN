@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ourself.invalid/osos/ownership-reality/evidence-intake-v1.schema.json",
+  "title": "OSOS Ownership Reality Evidence Intake",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "record_id",
+    "evidence_class",
+    "source",
+    "artifact",
+    "chain_of_custody",
+    "review_state"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "OSOS_EVIDENCE_INTAKE"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "evidence_class": {
+      "enum": [
+        "GOVERNING_OWNERSHIP_INSTRUMENT",
+        "OWNERSHIP_AMENDMENT",
+        "OWNER_IDENTITY_KEY_BINDING",
+        "INDEPENDENT_VERIFIER_APPOINTMENT",
+        "INDEPENDENT_CUSTODIAN_APPOINTMENT",
+        "APPOINTMENT_ACCEPTANCE",
+        "REGISTRY_TRUST_ROOT",
+        "DECISION_SIGNING_KEY",
+        "STATUS_SIGNING_KEY",
+        "REVOCATION_CHECKPOINT",
+        "DURABLE_JOURNAL_ATTESTATION",
+        "DATASELF_RATIFICATION",
+        "OSOS_DECISION",
+        "OSOS_STATUS"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_locator",
+        "acquired_at",
+        "acquired_by"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "ORIGINAL_PAPER",
+            "E_SIGNATURE_PROVIDER",
+            "LEGAL_RECORDS_CUSTODIAN",
+            "SECURE_FILE_REPOSITORY",
+            "PUBLIC_REGISTRY",
+            "INDEPENDENT_PARTY",
+            "OTHER"
+          ]
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acquired_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "acquired_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_or_custody_basis_ref": {
+          "type": "string"
+        },
+        "acquisition_method": {
+          "type": "string"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "media_type",
+        "byte_length",
+        "sha256",
+        "original_preserved",
+        "storage_ref"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "original_preserved": {
+          "const": true
+        },
+        "storage_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version_or_amendment_id": {
+          "type": "string"
+        },
+        "effective_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "supersedes_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "chain_of_custody": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event",
+          "actor",
+          "timestamp",
+          "evidence_ref"
+        ],
+        "properties": {
+          "event": {
+            "enum": [
+              "ACQUIRED",
+              "TRANSFERRED",
+              "SEALED",
+              "OPENED_FOR_REVIEW",
+              "COPIED",
+              "HASHED",
+              "RETURNED",
+              "STORED"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review_state": {
+      "enum": [
+        "LOCATED",
+        "INTAKED",
+        "INTEGRITY_CHECKED",
+        "AUTHENTICITY_REVIEW_PENDING",
+        "AUTHORITY_RECONCILIATION_PENDING",
+        "INDEPENDENT_VERIFICATION_PENDING",
+        "VERIFIED",
+        "REJECTED",
+        "INCOMPLETE",
+        "CONFLICTED",
+        "SUPERSEDED",
+        "REVOKED"
+      ]
+    },
+    "integrity_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "computed_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "computed_by": {
+          "type": "string"
+        },
+        "computed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "match": {
+          "type": "boolean"
+        }
+      }
+    },
+    "authenticity_review_ref": {
+      "type": "string"
+    },
+    "authority_reconciliation_ref": {
+      "type": "string"
+    },
+    "independent_verification_ref": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

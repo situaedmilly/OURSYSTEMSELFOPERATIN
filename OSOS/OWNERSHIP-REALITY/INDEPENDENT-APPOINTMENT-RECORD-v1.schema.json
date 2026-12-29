@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ourself.invalid/osos/ownership-reality/independent-appointment-record-v1.schema.json",
+  "title": "OSOS Independent Appointment and Acceptance Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "record_id",
+    "appointment_role",
+    "appointee",
+    "appointing_authority",
+    "scope",
+    "independence",
+    "term",
+    "acceptance",
+    "evidence_refs",
+    "state"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "OSOS_INDEPENDENT_APPOINTMENT"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "appointment_role": {
+      "enum": [
+        "INDEPENDENT_VERIFIER",
+        "INDEPENDENT_CUSTODIAN"
+      ]
+    },
+    "appointee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legal_name",
+        "identity_proof_ref",
+        "identity_verification_ref"
+      ],
+      "properties": {
+        "legal_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organization": {
+          "type": "string"
+        },
+        "identity_proof_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_verification_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "public_contact_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "appointing_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_or_body",
+        "authority_basis_ref",
+        "appointment_instrument_ref"
+      ],
+      "properties": {
+        "principal_or_body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_basis_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appointment_instrument_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_evidence_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conflict_declaration_ref",
+        "separation_controls"
+      ],
+      "properties": {
+        "conflict_declaration_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "separation_controls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_party_disclosures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effective_at",
+        "expires_at"
+      ],
+      "properties": {
+        "effective_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "revocation_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accepted",
+        "acceptance_evidence_ref",
+        "accepted_at"
+      ],
+      "properties": {
+        "accepted": {
+          "const": true
+        },
+        "acceptance_evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "acceptance_signature_ref": {
+          "type": "string"
+        },
+        "acceptance_key_fingerprint": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "state": {
+      "enum": [
+        "DRAFT",
+        "APPOINTED_PENDING_ACCEPTANCE",
+        "ACCEPTED_PENDING_VERIFICATION",
+        "VERIFIED_ACTIVE",
+        "REVOKED",
+        "EXPIRED",
+        "REJECTED"
+      ]
+    }
+  }
+}
