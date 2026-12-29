@@ -1,0 +1,90 @@
+{
+  "record_id": "OSOS-SOURCE-LEAD-QUALIFICATION-2026-12-29-001",
+  "record_type": "OSOS_SOURCE_LEAD_QUALIFICATION",
+  "scope": "EXECUTED_GOVERNING_OWNERSHIP_INSTRUMENTS_AND_CURRENT_INDEPENDENT_APPOINTMENTS",
+  "disposition": "SOURCE_LOCATORS_NOT_YET_ESTABLISHED",
+  "authority": "CLOSED_DEFAULT_DENY",
+  "qualifying_executed_ownership_instruments_acquired": 0,
+  "qualifying_current_osos_verifier_appointments_acquired": 0,
+  "qualifying_current_osos_custodian_appointments_acquired": 0,
+  "leads": [
+    {
+      "id": "LEAD-001",
+      "source": "local://OURSELF/OURSELF_Declaration.md",
+      "sha256": "16c4149d28563c2c136786e9206d92bbfa7b9ef577b2b9ce91a4a8f8cbea4e0e",
+      "classification": "UNEXECUTED_DECLARATION",
+      "reason": "Signature line contains typed names; date blank; covenant conditional on all four signing."
+    },
+    {
+      "id": "LEAD-002",
+      "source": "local://OURSELF/ALCHEMY-REVERSELF-THREE-PRINCIPAL-TRUST-v0.2/genesis-001/evidence/founder-custodian-conditional-acceptance-20261111-001.md",
+      "sha256": "5c99f1c767bb6a76cf015bc1000dfe8fb9c3c10c3b5378e40ec017e11850350d",
+      "classification": "CONDITIONAL_ACCEPTANCE_ONLY",
+      "reason": "Identity authentication absent; no cryptographic signature; appointment explicitly not issued."
+    },
+    {
+      "id": "LEAD-003",
+      "source": "local://OURSELF/ALCHEMY-REVERSELF-THREE-PRINCIPAL-TRUST-v0.2/genesis-001/governance/custodian-eligibility-amendment.v0.1.md",
+      "sha256": "61a8ae767268156045d04cde64b9bcaad9f92d70de97e878cd4c973e6af4d9ff",
+      "classification": "UNRATIFIED_DRAFT",
+      "reason": "Constitutional ratification pending; not an appointment."
+    },
+    {
+      "id": "LEAD-004",
+      "source": "local://OURSELF/ourself-core/runtime/aetherbridge/governance/OURSELF-AUTHORITY-LINEAGE-v0.1.md",
+      "sha256": "ba6c1e0e642f35ca771c57fcfa2e6e346426009098786a4d5cf07b3f5c28e4c1",
+      "classification": "DESIGN_AND_NEGATIVE_STATUS_EVIDENCE",
+      "reason": "Four-person council declared; no verified signatures, delegation, root key, custodian, or reviewer."
+    },
+    {
+      "id": "LEAD-005",
+      "source": "local://Documents/Codex/2026-09-15/OURSELFENVIRONMENT-PROBE-003-APPOINTMENT-BATCH-004C/PROBE-003-APPOINTMENT.json",
+      "sha256": "4fe1a4c642331a47cd4293352995587bb7e64635da0646ebad00a8cbba47fe0e",
+      "classification": "UNRELATED_SCOPE_EXPIRED_NOT_FORMED",
+      "reason": "Postimage explicitly records appointment NOT_FORMED_SECURITY_GATE_FALSE."
+    },
+    {
+      "id": "LEAD-006",
+      "source": "local://Documents/Codex/2026-09-15/OURSELFENVIRONMENT-PROBE-003-APPOINTMENT-BATCH-004C/PROBE-003-APPOINTMENT.sig",
+      "sha256": "0e2953059881f4605fadf82cbf7b2d42421f4b199054f5cd8d65bfc8d86a3371",
+      "classification": "SIGNATURE_ARTIFACT_PRESENT_NOT_REVERIFIED",
+      "reason": "Not evidence of a valid current OSOS appointment; appointment postimage says not formed."
+    },
+    {
+      "id": "LEAD-007",
+      "source": "local://Documents/Codex/2026-09-15/OURSELFENVIRONMENT-PROBE-003-APPOINTMENT-BATCH-004C/POSTIMAGE.json",
+      "sha256": "a59e6ab035bf43bd22879802f7874b2dbdbd1148bfa795547900c5b274c87e2e",
+      "classification": "EXPLICIT_NEGATIVE_APPOINTMENT_EVIDENCE",
+      "reason": "Appointment NOT_FORMED_SECURITY_GATE_FALSE."
+    },
+    {
+      "id": "LEAD-008",
+      "source": "local://Documents/Codex/2026-09-15/OURSELFENVIRONMENT-EXTERNAL-CONTROL-DOMAIN-REALIZATION-BATCH-004A/CONTROL-DOMAIN-FORMATION-STATEMENT.json",
+      "sha256": "654f3501f0d510b003f0fa93cd28879f8e787025343205fb95a0d9344f834796",
+      "classification": "HISTORICAL_CONTROL_DOMAIN_ONLY",
+      "reason": "Not an OSOS verifier or custodian appointment."
+    },
+    {
+      "id": "LEAD-009",
+      "source": "local://Documents/Codex/2026-09-15/OURSELFENVIRONMENT-EXTERNAL-CONTROL-DOMAIN-REALIZATION-BATCH-004A/POSTIMAGE.json",
+      "sha256": "e28a14139abdd8ae401779244b5d5f562c826fa2105f7994009045d3c6676765",
+      "classification": "HISTORICAL_CONTROL_SEPARATION_ONLY",
+      "reason": "Observer not admitted; probe not executed."
+    },
+    {
+      "id": "LEAD-010",
+      "source": "local://Downloads/Operating_Agreement_Outline.pdf",
+      "sha256": "342ec9fde130ffd05dd453236d345af994cae7d74a9a16951da7072e2bea3869",
+      "classification": "OUTLINE_ONLY_NOT_EXECUTED",
+      "reason": "Uncompleted LLC operating agreement outline."
+    }
+  ],
+  "connected_sources_checked": {
+    "local_rawmac_search": "TARGETED_SEARCH_PERFORMED_NOT_EXHAUSTIVE",
+    "dropbox_search": "NO_MATCHING_EXECUTED_INSTRUMENT_OR_APPOINTMENT_RETURNED",
+    "dropbox_ourself_folder": "LISTED_NO_QUALIFYING_GOVERNANCE_RECORDS",
+    "dropbox_sign_signature_requests": "EMPTY_RESULT"
+  },
+  "production_admission": "DENY",
+  "note": "Digests establish byte identity only, not legal execution, identity, authority, appointment, or authenticity."
+}
